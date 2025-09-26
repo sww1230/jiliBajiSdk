@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3 接口说明 &mdash; 杰理健康开发文档(Android) 1.14.0_beta1 documentation</title>
+      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/graphviz.css" type="text/css" />
+      <link rel="stylesheet" href="../../_static/copybutton.css" type="text/css" />
+      <link rel="stylesheet" href="https://doc.zh-jieli.com/Apps/static/css/custom.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="../../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+        <script src="../../_static/jquery.js"></script>
+        <script src="../../_static/underscore.js"></script>
+        <script src="../../_static/doctools.js"></script>
+        <script src="../../_static/clipboard.min.js"></script>
+        <script src="../../_static/copybutton.js"></script>
+        <script src="https://doc.zh-jieli.com/Apps/static/js/custom.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="线上视频教程" href="../../Other/online.html" />
+    <link rel="prev" title="2 功能说明" href="function_desc.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+            <a href="../../index.html" class="icon icon-home"> 杰理健康开发文档(Android)
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">开发框架</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Framework/framework.html">SDK说明</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工程介绍</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Resource/sdk_structure.html">SDK开发包介绍</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发说明</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="import.html"><span class="sectnum">1</span> 接入流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="function_desc.html"><span class="sectnum">2</span> 功能说明</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#"><span class="sectnum">3</span> 接口说明</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2"><span class="sectnum">3.1</span> 表盘操作接口</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3"><span class="sectnum">3.2</span> 时钟功能接口</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#alarm-index-build"><span class="sectnum">3.2.1</span> 闹钟索引掩码组成</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id5"><span class="sectnum">3.3</span> 运动健康功能接口</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#rcsp"><span class="sectnum">3.4</span> RCSP事件回调监听器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#watch-cb"><span class="sectnum">3.5</span> 手表事件回调监听器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id7"><span class="sectnum">3.6</span> 设备事件推送监听器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#op-result-cb"><span class="sectnum">3.7</span> 操作结果回调</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#fat-progress-listener"><span class="sectnum">3.8</span> 耗时操作进度回调</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#update-res-cb"><span class="sectnum">3.9</span> 升级资源回调</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#record-interface"><span class="sectnum">3.10</span> 录音功能接口</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id12"><span class="sectnum">3.10.1</span> 录音参数</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#record-state-cb"><span class="sectnum">3.10.2</span> 录音状态回调</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id14"><span class="sectnum">3.10.3</span> 录音状态</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#large-data-transfer"><span class="sectnum">3.11</span> 大数据传输接口</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#sendparams"><span class="sectnum">3.11.1</span> SendParams</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ondataeventcallback"><span class="sectnum">3.11.2</span> OnDataEventCallback</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#response-state"><span class="sectnum">3.12</span> 回复状态码</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#error-code"><span class="sectnum">3.13</span> 错误码定义</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id18"><span class="sectnum">3.13.1</span> 通用错误码</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id19"><span class="sectnum">3.13.2</span> 连接错误码</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id20"><span class="sectnum">3.13.3</span> 通讯错误码</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#file-op-err-code"><span class="sectnum">3.13.4</span> 文件操作错误码</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id22"><span class="sectnum">3.13.5</span> 网络模块错误码</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/online.html">线上视频教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/debug.html">测试调试</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/question_answer.html">常见问题答疑</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Other/publish_record.html">发布记录</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">杰理健康开发文档(Android)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home"></a> &raquo;</li>
+      <li><span class="sectnum">3</span> 接口说明</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1><span class="sectnum">3</span> 接口说明<a class="headerlink" href="#id1" title="Permalink to this headline"></a></h1>
+<section id="id2">
+<h2><span class="sectnum">3.1</span> 表盘操作接口<a class="headerlink" href="#id2" title="Permalink to this headline"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 38%" />
+<col style="width: 19%" />
+<col style="width: 22%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>接口名</p></th>
+<th class="head"><p>参数</p></th>
+<th class="head"><p>返回值</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>registerOnWatchCallback</p></td>
+<td><p>OnWatchCallback: <a class="reference internal" href="#watch-cb"><span class="std std-ref">3.5   手表事件回调监听器</span></a></p></td>
+<td><p>void</p></td>
+<td><p>注册手表事件回调</p></td>
+</tr>
+<tr class="row-odd"><td><p>unregisterOnWatchCallback</p></td>
+<td><p>OnWatchCallback: <a class="reference internal" href="#watch-cb"><span class="std std-ref">3.5   手表事件回调监听器</span></a></p></td>
+<td><p>void</p></td>
+<td><p>注销手表事件回调</p></td>
+</tr>
+<tr class="row-even"><td><p>isOTAResource</p></td>
+<td></td>
+<td><p>boolean: 结果</p></td>
+<td><p>是否OTA资源</p></td>
+</tr>
+<tr class="row-odd"><td><p>restoreWatchSystem</p></td>
+<td><p>OnFatFileProgressListener: <a class="reference internal" href="#fat-progress-listener"><span class="std std-ref">3.8   耗时操作进度回调</span></a></p></td>
+<td><p>void</p></td>
+<td><p>恢复手表系统</p></td>
+</tr>
+<tr class="row-even"><td><p>updateWatchResource</p></td>
+<td><div class="line-block">
+<div class="line">resPath: 资源路径</div>
+<div class="line">OnUpdateResourceCallback: <a class="reference internal" href="#update-res-cb"><span class="std std-ref">3.9   升级资源回调</span></a></div>
+</div>
+</td>
+<td><p>void</p></td>
+<td><p>更新手表资源</p></td>
+</tr>
+<tr class="row-odd"><td><p>getCurrentBrowsePath</p></td>
+<td></td>
+<td><p>String:  当前浏览路径</p></td>
+<td><p>获取当前浏览路径</p></td>
+</tr>
+<tr class="row-even"><td><p>listWatchList</p></td>
+<td><p>OnWatchOpCallback&lt;ArrayList&lt;FatFile&gt;&gt; : <a class="reference internal" href="#op-result-cb"><span class="std std-ref">3.7   操作结果回调</span></a></p></td>
+<td><p>void</p></td>
+<td><p>遍历手表的表盘文件</p></td>
+</tr>
+<tr class="row-odd"><td><p>getCurrentWatchInfo</p></td>
+<td><p>OnWatchOpCallback&lt;FatFile&gt; : <a class="reference internal" href="#op-result-cb"><span class="std std-ref">3.7   操作结果回调</span></a></p></td>
+<td><p>void</p></td>
+<td><p>获取当前表盘信息</p></td>
+</tr>
+<tr class="row-even"><td><p>setCurrentWatchInfo</p></td>
+<td><div class="line-block">
+<div class="line">filePath: 文件路径</div>
+<div class="line">OnWatchOpCallback&lt;FatFile&gt;: <a class="reference internal" href="#op-result-cb"><span class="std std-ref">3.7   操作结果回调</span></a></div>
+</div>
+</td>
+<td><p>void</p></td>
+<td><p>设置表盘</p></td>
+</tr>
+<tr class="row-odd"><td><p>enableCustomWatchBg</p></td>
+<td><div class="line-block">
+<div class="line">filePath: 文件路径</div>
+<div class="line">OnWatchOpCallback&lt;FatFile&gt;: <a class="reference internal" href="#op-result-cb"><span class="std std-ref">3.7   操作结果回调</span></a></div>
+</div>
+</td>
+<td><p>void</p></td>
+<td><p>使能自定义表盘背景图</p></td>
+</tr>
+<tr class="row-even"><td><p>createWatchFile</p></td>
+<td><div class="line-block">
+<div class="line">filePath: 文件存储路径</div>
+<div class="line">isNoNeedCheck: 是否取消版本校验</div>
+<div class="line">OnFatFileProgressListener: <a class="reference internal" href="#fat-progress-listener"><span class="std std-ref">3.8   耗时操作进度回调</span></a></div>
+</div>
+</td>
+<td><p>void</p></td>
+<td><p>插入表盘</p></td>
+</tr>
+<tr class="row-odd"><td><p>deleteWatchFile</p></td>
+<td><div class="line-block">
+<div class="line">filePath: 手表系统路径</div>
+<div class="line">OnFatFileProgressListener: <a class="reference internal" href="#fat-progress-listener"><span class="std std-ref">3.8   耗时操作进度回调</span></a></div>
+</div>
+</td>
+<td><p>void</p></td>
+<td><p>删除表盘</p></td>
+</tr>
+<tr class="row-even"><td><p>openWatchFile</p></td>
+<td><div class="line-block">
+<div class="line">filePath: 手表系统路径</div>
+<div class="line">OnWatchOpCallback&lt;byte[]&gt;: <a class="reference internal" href="#op-result-cb"><span class="std std-ref">3.7   操作结果回调</span></a></div>
+</div>
+</td>
+<td><p>void</p></td>
+<td><p>打开文件</p></td>
+</tr>
+<tr class="row-odd"><td><p>replaceWatchFile</p></td>
+<td><div class="line-block">
+<div class="line">filePath: 文件路径</div>
+<div class="line">OnFatFileProgressListener: <a class="reference internal" href="#fat-progress-listener"><span class="std std-ref">3.8   耗时操作进度回调</span></a></div>
+</div>
+</td>
+<td><p>void</p></td>
+<td><p>替换同名文件</p></td>
+</tr>
+<tr class="row-even"><td><p>getCustomWatchBgInfo</p></td>
+<td><div class="line-block">
+<div class="line">fatFilePath: 手表系统路径</div>
+<div class="line">OnWatchOpCallback&lt;String&gt;: <a class="reference internal" href="#op-result-cb"><span class="std std-ref">3.7   操作结果回调</span></a></div>
+</div>
+</td>
+<td><p>void</p></td>
+<td><p>获取对应表盘的自定义背景信息</p></td>
+</tr>
+<tr class="row-odd"><td><p>getWatchMessage</p></td>
+<td><div class="line-block">
+<div class="line">fatFilePath: 手表系统路径</div>
+<div class="line">OnWatchOpCallback&lt;String&gt;: <a class="reference internal" href="#op-result-cb"><span class="std std-ref">3.7   操作结果回调</span></a></div>
+</div>
+</td>
+<td><p>void</p></td>
+<td><p>获取表盘信息</p></td>
+</tr>
+<tr class="row-even"><td><p>getWatchSysLeftSize</p></td>
+<td><p>OnWatchOpCallback&lt;Long&gt;: <a class="reference internal" href="#op-result-cb"><span class="std std-ref">3.7   操作结果回调</span></a></p></td>
+<td><p>void</p></td>
+<td><p>获取手表系统剩余空间大小</p></td>
+</tr>
+<tr class="row-odd"><td><p>getWatchFileSize</p></td>
+<td><div class="line-block">
+<div class="line">fatFilePath : 表盘路径</div>
+<div class="line">OnWatchOpCallback&lt;WatchFileContent&gt; : <a class="reference internal" href="#op-result-cb"><span class="std std-ref">3.7   操作结果回调</span></a></div>
+</div>
+</td>
+<td><p>void</p></td>
+<td><p>获取手表文件的大小</p></td>
+</tr>
+<tr class="row-even"><td><p>requestDevicePower</p></td>
+<td><p>OnWatchOpCallback&lt;Boolean&gt; : <a class="reference internal" href="#op-result-cb"><span class="std std-ref">3.7   操作结果回调</span></a></p></td>
+<td><p>void</p></td>
+<td><p>获取设备电量</p></td>
+</tr>
+<tr class="row-odd"><td><p>pushMessageInfo</p></td>
+<td><div class="line-block">
+<div class="line">NotificationMsg: 通知信息</div>
+<div class="line">OnWatchOpCallback&lt;Boolean&gt;: <a class="reference internal" href="#op-result-cb"><span class="std std-ref">3.7   操作结果回调</span></a></div>
+</div>
+</td>
+<td><p>void</p></td>
+<td><p>推送消息通知</p></td>
+</tr>
+<tr class="row-even"><td><p>removeMessageInfo</p></td>
+<td><div class="line-block">
+<div class="line">NotificationMsg: 通知信息</div>
+<div class="line">OnWatchOpCallback&lt;Boolean&gt;: <a class="reference internal" href="#op-result-cb"><span class="std std-ref">3.7   操作结果回调</span></a></div>
+</div>
+</td>
+<td><p>void</p></td>
+<td><p>删除消息通知</p></td>
+</tr>
+<tr class="row-odd"><td><p>syncWeatherInfo</p></td>
+<td><div class="line-block">
+<div class="line">weather: 天气信息</div>
+<div class="line">OnWatchOpCallback&lt;Boolean&gt;: <a class="reference internal" href="#op-result-cb"><span class="std std-ref">3.7   操作结果回调</span></a></div>
+</div>
+</td>
+<td><p>void</p></td>
+<td><p>同步天气信息</p></td>
+</tr>
+<tr class="row-even"><td><p>cancelTransfer</p></td>
+<td></td>
+<td><p>boolean: 操作结果</p></td>
+<td><p>取消数据传输</p></td>
+</tr>
+<tr class="row-odd"><td><p>getWatchConfigure</p></td>
+<td><p>BluetoothDevice: 连接的设备对象</p></td>
+<td><p>WatchConfigure:手表配置信息</p></td>
+<td><p>获取缓存的手表配置信息</p></td>
+</tr>
+<tr class="row-even"><td><p>requestDeviceConfigure</p></td>
+<td><p>OnWatchOpCallback&lt;WatchConfigure&gt; : <a class="reference internal" href="#op-result-cb"><span class="std std-ref">3.7   操作结果回调</span></a></p></td>
+<td><p>void</p></td>
+<td><p>获取手表配置信息</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id3">
+<h2><span class="sectnum">3.2</span> 时钟功能接口<a class="headerlink" href="#id3" title="Permalink to this headline"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 40%" />
+<col style="width: 15%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>接口名</p></th>
+<th class="head"><p>参数</p></th>
+<th class="head"><p>返回值</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>syncTime</p></td>
+<td><div class="line-block">
+<div class="line">device: 操作设备</div>
+<div class="line">OnOperationCallback&lt;Boolean&gt;: <a class="reference internal" href="#op-result-cb"><span class="std std-ref">3.7   操作结果回调</span></a></div>
+</div>
+</td>
+<td><p>void</p></td>
+<td><p>同步时间</p></td>
+</tr>
+<tr class="row-odd"><td><p>readAlarmList</p></td>
+<td><div class="line-block">
+<div class="line">device: 操作设备</div>
+<div class="line">OnOperationCallback&lt;Boolean&gt;: <a class="reference internal" href="#op-result-cb"><span class="std std-ref">3.7   操作结果回调</span></a></div>
+</div>
+</td>
+<td><p>void</p></td>
+<td><p>读取闹钟列表</p></td>
+</tr>
+<tr class="row-even"><td><p>readAlarmDefaultBellList</p></td>
+<td><div class="line-block">
+<div class="line">device: 操作设备</div>
+<div class="line">OnOperationCallback&lt;Boolean&gt;: <a class="reference internal" href="#op-result-cb"><span class="std std-ref">3.7   操作结果回调</span></a></div>
+</div>
+</td>
+<td><p>void</p></td>
+<td><p>读取闹钟铃声列表</p></td>
+</tr>
+<tr class="row-odd"><td><p>deleteAlarm</p></td>
+<td><div class="line-block">
+<div class="line">device: 操作设备</div>
+<div class="line">alarm: 闹钟属性</div>
+<div class="line">OnOperationCallback&lt;Boolean&gt;: <a class="reference internal" href="#op-result-cb"><span class="std std-ref">3.7   操作结果回调</span></a></div>
+</div>
+</td>
+<td><p>void</p></td>
+<td><p>删除闹钟</p></td>
+</tr>
+<tr class="row-even"><td><p>addOrModifyAlarm</p></td>
+<td><div class="line-block">
+<div class="line">device: 操作设备</div>
+<div class="line">alarm: 闹钟属性</div>
+<div class="line">OnOperationCallback&lt;Boolean&gt;: <a class="reference internal" href="#op-result-cb"><span class="std std-ref">3.7   操作结果回调</span></a></div>
+</div>
+</td>
+<td><p>void</p></td>
+<td><p>添加或者修改闹钟</p></td>
+</tr>
+<tr class="row-odd"><td><p>stopAlarmBell</p></td>
+<td><div class="line-block">
+<div class="line">device: 操作设备</div>
+<div class="line">OnOperationCallback&lt;Boolean&gt;: <a class="reference internal" href="#op-result-cb"><span class="std std-ref">3.7   操作结果回调</span></a></div>
+</div>
+</td>
+<td><p>void</p></td>
+<td><p>停止闹钟铃声</p></td>
+</tr>
+<tr class="row-even"><td><p>readAlarmBellArgs</p></td>
+<td><div class="line-block">
+<div class="line">device: 操作设备</div>
+<div class="line">mask: 闹钟索引掩码，参考 <a class="reference internal" href="#alarm-index-build"><span class="std std-ref">3.2.1   闹钟索引掩码组成</span></a></div>
+</div>
+</td>
+<td><p>void</p></td>
+<td><p>读取闹钟铃声参数</p></td>
+</tr>
+<tr class="row-odd"><td><p>setAlarmBellArg</p></td>
+<td><div class="line-block">
+<div class="line">device: 操作设备</div>
+<div class="line">arg: 闹钟铃声参数</div>
+<div class="line">OnOperationCallback&lt;Boolean&gt;: <a class="reference internal" href="#op-result-cb"><span class="std std-ref">3.7   操作结果回调</span></a></div>
+</div>
+</td>
+<td><p>void</p></td>
+<td><p>设置指定闹钟铃声参数</p></td>
+</tr>
+<tr class="row-even"><td><p>auditionAlarmBell</p></td>
+<td><div class="line-block">
+<div class="line">device: 操作设备</div>
+<div class="line">param: 试听铃声参数</div>
+<div class="line">OnOperationCallback&lt;Boolean&gt;: <a class="reference internal" href="#op-result-cb"><span class="std std-ref">3.7   操作结果回调</span></a></div>
+</div>
+</td>
+<td><p>void</p></td>
+<td><p>试听闹钟铃声</p></td>
+</tr>
+<tr class="row-odd"><td><p>stopPlayAlarmBell</p></td>
+<td><div class="line-block">
+<div class="line">device: 操作设备</div>
+<div class="line">OnOperationCallback&lt;Boolean&gt;: <a class="reference internal" href="#op-result-cb"><span class="std std-ref">3.7   操作结果回调</span></a></div>
+</div>
+</td>
+<td><p>void</p></td>
+<td><p>停止试听闹钟铃声</p></td>
+</tr>
+</tbody>
+</table>
+<section id="alarm-index-build">
+<span id="id4"></span><h3><span class="sectnum">3.2.1</span> 闹钟索引掩码组成<a class="headerlink" href="#alarm-index-build" title="Permalink to this headline"></a></h3>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>mask的长度: 1Byte
+二进制: <span class="m">0000</span> <span class="m">0000</span>
+Bit0 --&gt; 闹钟1, Bit1 --&gt; 闹钟2, ... 等等
+例子：
+二进制：0000 <span class="m">0001</span> --&gt; 查询闹钟1的铃声参数
+十六进制: 0x01
+十进制： <span class="m">1</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id5">
+<h2><span class="sectnum">3.3</span> 运动健康功能接口<a class="headerlink" href="#id5" title="Permalink to this headline"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 46%" />
+<col style="width: 12%" />
+<col style="width: 24%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>接口名</p></th>
+<th class="head"><p>参数</p></th>
+<th class="head"><p>返回值</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>readHealthData</p></td>
+<td><div class="line-block">
+<div class="line">device: 操作设备</div>
+<div class="line">query: 查询条件</div>
+<div class="line">OnOperationCallback&lt;Boolean&gt;: <a class="reference internal" href="#op-result-cb"><span class="std std-ref">3.7   操作结果回调</span></a></div>
+</div>
+</td>
+<td><p>void</p></td>
+<td><p>读取健康数据</p></td>
+</tr>
+<tr class="row-odd"><td><p>readHealthSettings</p></td>
+<td><div class="line-block">
+<div class="line">device: 操作设备</div>
+<div class="line">mask: 查询掩码</div>
+<div class="line">OnOperationCallback&lt;Boolean&gt;: <a class="reference internal" href="#op-result-cb"><span class="std std-ref">3.7   操作结果回调</span></a></div>
+</div>
+</td>
+<td><p>void</p></td>
+<td><p>读取健康设置数据</p></td>
+</tr>
+<tr class="row-even"><td><p>configHealthSettings</p></td>
+<td><div class="line-block">
+<div class="line">device: 操作设备</div>
+<div class="line">List&lt;AttrBean&gt;: 设置信息列表</div>
+<div class="line">OnOperationCallback&lt;Boolean&gt;: <a class="reference internal" href="#op-result-cb"><span class="std std-ref">3.7   操作结果回调</span></a></div>
+</div>
+</td>
+<td><p>void</p></td>
+<td><p>配置健康设置功能</p></td>
+</tr>
+<tr class="row-odd"><td><p>configHealthSettings</p></td>
+<td><div class="line-block">
+<div class="line">device: 操作设备</div>
+<div class="line">IHealthSettingToAttr: 设置信息接口</div>
+<div class="line">OnOperationCallback&lt;Boolean&gt;: <a class="reference internal" href="#op-result-cb"><span class="std std-ref">3.7   操作结果回调</span></a></div>
+</div>
+</td>
+<td><p>void</p></td>
+<td><p>配置健康设置功能</p></td>
+</tr>
+<tr class="row-even"><td><p>readSportsInfo</p></td>
+<td><div class="line-block">
+<div class="line">device: 操作设备</div>
+<div class="line">OnOperationCallback&lt;SportsInfo&gt;: <a class="reference internal" href="#op-result-cb"><span class="std std-ref">3.7   操作结果回调</span></a></div>
+</div>
+</td>
+<td><p>void</p></td>
+<td><p>读取运动信息</p></td>
+</tr>
+<tr class="row-odd"><td><p>readRealTimeSportsData</p></td>
+<td><div class="line-block">
+<div class="line">device: 操作设备</div>
+<div class="line">OnOperationCallback&lt;RealTimeSportsData&gt;: <a class="reference internal" href="#op-result-cb"><span class="std std-ref">3.7   操作结果回调</span></a></div>
+</div>
+</td>
+<td><p>void</p></td>
+<td><p>读取实时运动数据</p></td>
+</tr>
+<tr class="row-even"><td><p>startSports</p></td>
+<td><div class="line-block">
+<div class="line">device: 操作设备</div>
+<div class="line">mode: 运动模式</div>
+<div class="line">OnOperationCallback&lt;Boolean&gt;: <a class="reference internal" href="#op-result-cb"><span class="std std-ref">3.7   操作结果回调</span></a></div>
+</div>
+</td>
+<td><p>void</p></td>
+<td><p>开始运动</p></td>
+</tr>
+<tr class="row-odd"><td><p>stopSports</p></td>
+<td><div class="line-block">
+<div class="line">device: 操作设备</div>
+<div class="line">OnOperationCallback&lt;Boolean&gt;: <a class="reference internal" href="#op-result-cb"><span class="std std-ref">3.7   操作结果回调</span></a></div>
+</div>
+</td>
+<td><p>void</p></td>
+<td><p>结束运动</p></td>
+</tr>
+<tr class="row-even"><td><p>pauseSports</p></td>
+<td><div class="line-block">
+<div class="line">device: 操作设备</div>
+<div class="line">OnOperationCallback&lt;Boolean&gt;: <a class="reference internal" href="#op-result-cb"><span class="std std-ref">3.7   操作结果回调</span></a></div>
+</div>
+</td>
+<td><p>void</p></td>
+<td><p>暂停运动</p></td>
+</tr>
+<tr class="row-odd"><td><p>resumeSports</p></td>
+<td><div class="line-block">
+<div class="line">device: 操作设备</div>
+<div class="line">OnOperationCallback&lt;Boolean&gt;: <a class="reference internal" href="#op-result-cb"><span class="std std-ref">3.7   操作结果回调</span></a></div>
+</div>
+</td>
+<td><p>void</p></td>
+<td><p>恢复运动</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="rcsp">
+<span id="rcsp-cb"></span><h2><span class="sectnum">3.4</span> RCSP事件回调监听器<a class="headerlink" href="#rcsp" title="Permalink to this headline"></a></h2>
+<div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="kd">public</span> <span class="kd">abstract</span> <span class="kd">class</span> <span class="nc">OnRcspCallback</span> <span class="p">{</span>
+
+    <span class="cm">/**</span>
+<span class="cm">     * Rcsp协议初始化回调</span>
+<span class="cm">     *</span>
+<span class="cm">     * @param device 已连接设备</span>
+<span class="cm">     * @param isInit 初始化结果</span>
+<span class="cm">     */</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">onRcspInit</span><span class="p">(</span><span class="n">BluetoothDevice</span> <span class="n">device</span><span class="p">,</span> <span class="kt">boolean</span> <span class="n">isInit</span><span class="p">)</span> <span class="p">{</span>
+
+    <span class="p">}</span>
+
+    <span class="cm">/**</span>
+<span class="cm">     * 设备发送的rcsp命令回调</span>
+<span class="cm">     *</span>
+<span class="cm">     * @param device  已连接设备</span>
+<span class="cm">     * @param command RCSP命令</span>
+<span class="cm">     */</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">onRcspCommand</span><span class="p">(</span><span class="n">BluetoothDevice</span> <span class="n">device</span><span class="p">,</span> <span class="n">CommandBase</span> <span class="n">command</span><span class="p">)</span> <span class="p">{</span>
+
+    <span class="p">}</span>
+
+    <span class="cm">/**</span>
+<span class="cm">     * 设备发送的数据命令回调</span>
+<span class="cm">     *</span>
+<span class="cm">     * @param device  已连接设备</span>
+<span class="cm">     * @param dataCmd 数据命令</span>
+<span class="cm">     */</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">onRcspDataCmd</span><span class="p">(</span><span class="n">BluetoothDevice</span> <span class="n">device</span><span class="p">,</span> <span class="n">CommandBase</span> <span class="n">dataCmd</span><span class="p">)</span> <span class="p">{</span>
+
+    <span class="p">}</span>
+
+    <span class="cm">/**</span>
+<span class="cm">     * RCSP错误事件回调</span>
+<span class="cm">     *</span>
+<span class="cm">     * @param device 设备对象</span>
+<span class="cm">     * @param error  错误信息</span>
+<span class="cm">     */</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">onRcspError</span><span class="p">(</span><span class="n">BluetoothDevice</span> <span class="n">device</span><span class="p">,</span> <span class="n">BaseError</span> <span class="n">error</span><span class="p">)</span> <span class="p">{</span>
+
+    <span class="p">}</span>
+
+    <span class="cm">/**</span>
+<span class="cm">     * 需要强制升级回调</span>
+<span class="cm">     *</span>
+<span class="cm">     * @param device 需要强制升级的设备</span>
+<span class="cm">     */</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">onMandatoryUpgrade</span><span class="p">(</span><span class="n">BluetoothDevice</span> <span class="n">device</span><span class="p">)</span> <span class="p">{</span>
+
+    <span class="p">}</span>
+
+    <span class="cm">/**</span>
+<span class="cm">     * 设备连接状态</span>
+<span class="cm">     *</span>
+<span class="cm">     * @param device  蓝牙设备</span>
+<span class="cm">     * @param status  连接状态</span>
+<span class="cm">     */</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">onConnectStateChange</span><span class="p">(</span><span class="n">BluetoothDevice</span> <span class="n">device</span><span class="p">,</span> <span class="kt">int</span> <span class="n">status</span><span class="p">)</span> <span class="p">{</span>
+
+    <span class="p">}</span>
+
+    <span class="cm">/**</span>
+<span class="cm">     * 切换已连接且正在使用的设备的回调</span>
+<span class="cm">     *</span>
+<span class="cm">     * @param device 已连接设备</span>
+<span class="cm">     */</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">onSwitchConnectedDevice</span><span class="p">(</span><span class="n">BluetoothDevice</span> <span class="n">device</span><span class="p">)</span> <span class="p">{</span>
+
+    <span class="p">}</span>
+
+
+    <span class="cm">/**</span>
+<span class="cm">     * 发送数据回调</span>
+<span class="cm">     *</span>
+<span class="cm">     * @param device 已连接设备</span>
+<span class="cm">     * @param data 发送裸数据</span>
+<span class="cm">     */</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">onPutDataToDataHandler</span><span class="p">(</span><span class="n">BluetoothDevice</span> <span class="n">device</span><span class="p">,</span> <span class="kt">byte</span> <span class="o">[]</span> <span class="n">data</span><span class="p">){</span>
+
+    <span class="p">}</span>
+
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="watch-cb">
+<span id="id6"></span><h2><span class="sectnum">3.5</span> 手表事件回调监听器<a class="headerlink" href="#watch-cb" title="Permalink to this headline"></a></h2>
+<div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="kd">public</span> <span class="kd">abstract</span> <span class="kd">class</span> <span class="nc">OnWatchCallback</span> <span class="kd">extends</span> <span class="n">OnRcspCallback</span> <span class="p">{</span>
+
+    <span class="cm">/**</span>
+<span class="cm">     * 手表系统初始化状态回调</span>
+<span class="cm">     *</span>
+<span class="cm">     * @param code 初始化状态</span>
+<span class="cm">     *             &lt;p&gt;</span>
+<span class="cm">     *             若是0，表示初始化成功；其他值，为错误码</span>
+<span class="cm">     *             &lt;/p&gt;</span>
+<span class="cm">     */</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">onWatchSystemInit</span><span class="p">(</span><span class="kt">int</span> <span class="n">code</span><span class="p">)</span> <span class="p">{</span>
+
+    <span class="p">}</span>
+
+    <span class="cm">/**</span>
+<span class="cm">     * 手表系统异常回调</span>
+<span class="cm">     *</span>
+<span class="cm">     * @param device    设备对象</span>
+<span class="cm">     * @param sysStatus 手表系统的状态码</span>
+<span class="cm">     */</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">onWatchSystemException</span><span class="p">(</span><span class="n">BluetoothDevice</span> <span class="n">device</span><span class="p">,</span> <span class="kt">int</span> <span class="n">sysStatus</span><span class="p">)</span> <span class="p">{</span>
+
+    <span class="p">}</span>
+
+    <span class="cm">/**</span>
+<span class="cm">     * 外挂Flash写保护回调</span>
+<span class="cm">     *</span>
+<span class="cm">     * @param device    设备对象</span>
+<span class="cm">     * @param writeFlag 写保护状态</span>
+<span class="cm">     */</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">onExternalFlashWriteFlag</span><span class="p">(</span><span class="n">BluetoothDevice</span> <span class="n">device</span><span class="p">,</span> <span class="kt">boolean</span> <span class="n">writeFlag</span><span class="p">)</span> <span class="p">{</span>
+
+    <span class="p">}</span>
+
+    <span class="cm">/**</span>
+<span class="cm">     * 资源升级未完成回调</span>
+<span class="cm">     *</span>
+<span class="cm">     * @param device 设备对象</span>
+<span class="cm">     */</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">onResourceUpdateUnfinished</span><span class="p">(</span><span class="n">BluetoothDevice</span> <span class="n">device</span><span class="p">)</span> <span class="p">{</span>
+
+    <span class="p">}</span>
+
+    <span class="cm">/**</span>
+<span class="cm">     * 外挂Flash信息回调</span>
+<span class="cm">     *</span>
+<span class="cm">     * @param device   设备对象</span>
+<span class="cm">     * @param flashMsg 外挂Flash信息</span>
+<span class="cm">     */</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">onExternalFlashMsg</span><span class="p">(</span><span class="n">BluetoothDevice</span> <span class="n">device</span><span class="p">,</span> <span class="n">ExternalFlashMsgResponse</span> <span class="n">flashMsg</span><span class="p">)</span> <span class="p">{</span>
+
+    <span class="p">}</span>
+
+    <span class="cm">/**</span>
+<span class="cm">     * 当前表盘信息回调</span>
+<span class="cm">     *</span>
+<span class="cm">     * @param device      设备对象</span>
+<span class="cm">     * @param fatFilePath 文件路径</span>
+<span class="cm">     */</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">onCurrentWatchInfo</span><span class="p">(</span><span class="n">BluetoothDevice</span> <span class="n">device</span><span class="p">,</span> <span class="n">String</span> <span class="n">fatFilePath</span><span class="p">)</span> <span class="p">{</span>
+
+    <span class="p">}</span>
+
+    <span class="cm">/**</span>
+<span class="cm">     * 当前电量信息回调</span>
+<span class="cm">     *</span>
+<span class="cm">     * @param device      设备对象</span>
+<span class="cm">     * @param batteryInfo 电量信息</span>
+<span class="cm">     */</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">onDevicePower</span><span class="p">(</span><span class="n">BluetoothDevice</span> <span class="n">device</span><span class="p">,</span> <span class="n">BatteryInfo</span> <span class="n">batteryInfo</span><span class="p">)</span> <span class="p">{</span>
+
+    <span class="p">}</span>
+
+    <span class="cm">/**</span>
+<span class="cm">     * 获取大数据回调</span>
+<span class="cm">     *</span>
+<span class="cm">     * @param device 设备对象</span>
+<span class="cm">     * @param type   数据类型</span>
+<span class="cm">     * @param data   大数据</span>
+<span class="cm">     */</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">onReceiveBigData</span><span class="p">(</span><span class="n">BluetoothDevice</span> <span class="n">device</span><span class="p">,</span> <span class="kt">int</span> <span class="n">type</span><span class="p">,</span> <span class="kt">byte</span><span class="o">[]</span> <span class="n">data</span><span class="p">)</span> <span class="p">{</span>
+
+    <span class="p">}</span>
+
+    <span class="cm">/**</span>
+<span class="cm">     * 大数据处理错误回调</span>
+<span class="cm">     *</span>
+<span class="cm">     * @param device 设备对象</span>
+<span class="cm">     * @param error  错误事件</span>
+<span class="cm">     */</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">onBigDataError</span><span class="p">(</span><span class="n">BluetoothDevice</span> <span class="n">device</span><span class="p">,</span> <span class="n">BaseError</span> <span class="n">error</span><span class="p">)</span> <span class="p">{</span>
+
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id7">
+<h2><span class="sectnum">3.6</span> 设备事件推送监听器<a class="headerlink" href="#id7" title="Permalink to this headline"></a></h2>
+<div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="kd">public</span> <span class="kd">abstract</span> <span class="kd">class</span> <span class="nc">OnRcspEventListener</span> <span class="p">{</span>
+
+    <span class="cm">/**</span>
+<span class="cm">     * 设备模式改变回调</span>
+<span class="cm">     *</span>
+<span class="cm">     * @param device 蓝牙设备</span>
+<span class="cm">     * @param mode   设备当前模式</span>
+<span class="cm">     */</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">onDeviceModeChange</span><span class="p">(</span><span class="n">BluetoothDevice</span> <span class="n">device</span><span class="p">,</span> <span class="kt">int</span> <span class="n">mode</span><span class="p">)</span> <span class="p">{</span>
+
+    <span class="p">}</span>
+
+    <span class="cm">/**</span>
+<span class="cm">     * 设备系统音量改变回调</span>
+<span class="cm">     *</span>
+<span class="cm">     * @param device 蓝牙设备</span>
+<span class="cm">     * @param volume 设备系统音量</span>
+<span class="cm">     */</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">onVolumeChange</span><span class="p">(</span><span class="n">BluetoothDevice</span> <span class="n">device</span><span class="p">,</span> <span class="n">VolumeInfo</span> <span class="n">volume</span><span class="p">)</span> <span class="p">{</span>
+
+    <span class="p">}</span>
+
+    <span class="cm">/**</span>
+<span class="cm">     * 设备外接存储器改变回调</span>
+<span class="cm">     *</span>
+<span class="cm">     * @param device      蓝牙设备</span>
+<span class="cm">     * @param storageInfo 设备信息</span>
+<span class="cm">     */</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">onDevStorageInfoChange</span><span class="p">(</span><span class="n">BluetoothDevice</span> <span class="n">device</span><span class="p">,</span> <span class="n">DevStorageInfo</span> <span class="n">storageInfo</span><span class="p">)</span> <span class="p">{</span>
+
+    <span class="p">}</span>
+
+    <span class="cm">/**</span>
+<span class="cm">     * 设备支持文件格式回调</span>
+<span class="cm">     *</span>
+<span class="cm">     * @param device     蓝牙设备</span>
+<span class="cm">     * @param fileFormat 设备支持文件格式</span>
+<span class="cm">     */</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">onFileFormatChange</span><span class="p">(</span><span class="n">BluetoothDevice</span> <span class="n">device</span><span class="p">,</span> <span class="n">String</span> <span class="n">fileFormat</span><span class="p">)</span> <span class="p">{</span>
+
+    <span class="p">}</span>
+
+    <span class="cm">/**</span>
+<span class="cm">     * 音乐歌曲改变回调</span>
+<span class="cm">     *</span>
+<span class="cm">     * @param device   蓝牙设备</span>
+<span class="cm">     * @param nameInfo 音乐信息</span>
+<span class="cm">     */</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">onMusicNameChange</span><span class="p">(</span><span class="n">BluetoothDevice</span> <span class="n">device</span><span class="p">,</span> <span class="n">MusicNameInfo</span> <span class="n">nameInfo</span><span class="p">)</span> <span class="p">{</span>
+
+    <span class="p">}</span>
+
+    <span class="cm">/**</span>
+<span class="cm">     * 音乐播放状态回调</span>
+<span class="cm">     *</span>
+<span class="cm">     * @param device     蓝牙设备</span>
+<span class="cm">     * @param statusInfo 音乐状态</span>
+<span class="cm">     */</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">onMusicStatusChange</span><span class="p">(</span><span class="n">BluetoothDevice</span> <span class="n">device</span><span class="p">,</span> <span class="n">MusicStatusInfo</span> <span class="n">statusInfo</span><span class="p">)</span> <span class="p">{</span>
+
+    <span class="p">}</span>
+
+    <span class="cm">/**</span>
+<span class="cm">     * 播放模式改变回调</span>
+<span class="cm">     *</span>
+<span class="cm">     * @param device       蓝牙设备</span>
+<span class="cm">     * @param playModeInfo 播放模式信息</span>
+<span class="cm">     */</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">onPlayModeChange</span><span class="p">(</span><span class="n">BluetoothDevice</span> <span class="n">device</span><span class="p">,</span> <span class="n">PlayModeInfo</span> <span class="n">playModeInfo</span><span class="p">)</span> <span class="p">{</span>
+
+    <span class="p">}</span>
+
+    <span class="cm">/**</span>
+<span class="cm">     * 设备电量改变回调</span>
+<span class="cm">     *</span>
+<span class="cm">     * @param device      蓝牙设备</span>
+<span class="cm">     * @param batteryInfo 电量信息</span>
+<span class="cm">     */</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">onBatteryChange</span><span class="p">(</span><span class="n">BluetoothDevice</span> <span class="n">device</span><span class="p">,</span> <span class="n">BatteryInfo</span> <span class="n">batteryInfo</span><span class="p">)</span> <span class="p">{</span>
+
+    <span class="p">}</span>
+
+    <span class="cm">/**</span>
+<span class="cm">     * 闹钟列表更新回调</span>
+<span class="cm">     *</span>
+<span class="cm">     * @param device        蓝牙设备</span>
+<span class="cm">     * @param alarmListInfo 闹钟列表</span>
+<span class="cm">     */</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">onAlarmListChange</span><span class="p">(</span><span class="n">BluetoothDevice</span> <span class="n">device</span><span class="p">,</span> <span class="n">AlarmListInfo</span> <span class="n">alarmListInfo</span><span class="p">)</span> <span class="p">{</span>
+
+    <span class="p">}</span>
+
+    <span class="cm">/**</span>
+<span class="cm">     * 默认闹钟铃声列表</span>
+<span class="cm">     *</span>
+<span class="cm">     * @param device 蓝牙设备</span>
+<span class="cm">     * @param bells  默认闹钟铃声列表</span>
+<span class="cm">     */</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">onAlarmDefaultBellListChange</span><span class="p">(</span><span class="n">BluetoothDevice</span> <span class="n">device</span><span class="p">,</span> <span class="n">List</span><span class="o">&lt;</span><span class="n">DefaultAlarmBell</span><span class="o">&gt;</span> <span class="n">bells</span><span class="p">)</span> <span class="p">{</span>
+
+    <span class="p">}</span>
+
+    <span class="cm">/**</span>
+<span class="cm">     * 闹钟提醒回调</span>
+<span class="cm">     *</span>
+<span class="cm">     * @param device    蓝牙设备</span>
+<span class="cm">     * @param alarmBean 闹钟信息</span>
+<span class="cm">     */</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">onAlarmNotify</span><span class="p">(</span><span class="n">BluetoothDevice</span> <span class="n">device</span><span class="p">,</span> <span class="n">AlarmBean</span> <span class="n">alarmBean</span><span class="p">)</span> <span class="p">{</span>
+
+    <span class="p">}</span>
+
+    <span class="cm">/**</span>
+<span class="cm">     * 闹钟停止回调</span>
+<span class="cm">     *</span>
+<span class="cm">     * @param device    蓝牙设备</span>
+<span class="cm">     * @param alarmBean 闹钟信息</span>
+<span class="cm">     */</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">onAlarmStop</span><span class="p">(</span><span class="n">BluetoothDevice</span> <span class="n">device</span><span class="p">,</span> <span class="n">AlarmBean</span> <span class="n">alarmBean</span><span class="p">)</span> <span class="p">{</span>
+
+    <span class="p">}</span>
+
+   <span class="cm">/**</span>
+<span class="cm">     * 健康数据改变回调</span>
+<span class="cm">     *</span>
+<span class="cm">     * @param device 设备对象</span>
+<span class="cm">     * @param data   实时健康数据</span>
+<span class="cm">     */</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">onHealthDataChange</span><span class="p">(</span><span class="n">BluetoothDevice</span> <span class="n">device</span><span class="p">,</span> <span class="n">HealthData</span> <span class="n">data</span><span class="p">)</span> <span class="p">{</span>
+
+    <span class="p">}</span>
+
+    <span class="cm">/**</span>
+<span class="cm">     * 传感器数据回调</span>
+<span class="cm">     *</span>
+<span class="cm">     * @param device 设备对象</span>
+<span class="cm">     * @param type   传感器类型</span>
+<span class="cm">     * @param data   传感器数据</span>
+<span class="cm">     */</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">onSensorLogDataChange</span><span class="p">(</span><span class="n">BluetoothDevice</span> <span class="n">device</span><span class="p">,</span> <span class="kt">int</span> <span class="n">type</span><span class="p">,</span> <span class="kt">byte</span><span class="o">[]</span> <span class="n">data</span><span class="p">)</span> <span class="p">{</span>
+
+    <span class="p">}</span>
+
+
+        <span class="cm">/**</span>
+<span class="cm">     * 健康设置信息回调</span>
+<span class="cm">     *</span>
+<span class="cm">     * @param device 设备对象</span>
+<span class="cm">     * @param healthSettingInfo 健康设置信息</span>
+<span class="cm">     */</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">onHealthSettingChange</span><span class="p">(</span><span class="n">BluetoothDevice</span> <span class="n">device</span><span class="p">,</span> <span class="n">HealthSettingInfo</span> <span class="n">healthSettingInfo</span><span class="p">)</span> <span class="p">{</span>
+
+    <span class="p">}</span>
+
+    <span class="cm">/**</span>
+<span class="cm">     * 运动状态回调</span>
+<span class="cm">     *</span>
+<span class="cm">     * @param device 设备对象</span>
+<span class="cm">     * @param state  运动状态</span>
+<span class="cm">     */</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">onSportsState</span><span class="p">(</span><span class="n">BluetoothDevice</span> <span class="n">device</span><span class="p">,</span> <span class="kt">int</span> <span class="n">state</span><span class="p">)</span> <span class="p">{</span>
+
+    <span class="p">}</span>
+
+
+    <span class="cm">/**</span>
+<span class="cm">     * 运动信息改变回调</span>
+<span class="cm">     *</span>
+<span class="cm">     * @param device     设备对象</span>
+<span class="cm">     * @param sportsInfo 运动信息</span>
+<span class="cm">     */</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">onSportInfoChange</span><span class="p">(</span><span class="n">BluetoothDevice</span> <span class="n">device</span><span class="p">,</span> <span class="n">SportsInfo</span> <span class="n">sportsInfo</span><span class="p">)</span> <span class="p">{</span>
+
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="op-result-cb">
+<span id="id8"></span><h2><span class="sectnum">3.7</span> 操作结果回调<a class="headerlink" href="#op-result-cb" title="Permalink to this headline"></a></h2>
+<div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="kd">public</span> <span class="kd">interface</span> <span class="nc">OnOperationCallback</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span> <span class="p">{</span>
+    <span class="cm">/**</span>
+<span class="cm">     * 成功回调</span>
+<span class="cm">     *</span>
+<span class="cm">     * @param result 结果</span>
+<span class="cm">     */</span>
+    <span class="kt">void</span> <span class="nf">onSuccess</span><span class="p">(</span><span class="n">T</span> <span class="n">result</span><span class="p">);</span>
+
+     <span class="cm">/**</span>
+<span class="cm">     * 失败回调</span>
+<span class="cm">     *</span>
+<span class="cm">     * @param error 失败信息</span>
+<span class="cm">     */</span>
+    <span class="kt">void</span> <span class="nf">onFailed</span><span class="p">(</span><span class="n">BaseError</span> <span class="n">error</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<ol class="arabic simple">
+<li><p>结果码参考 <a class="reference internal" href="#error-code"><span class="std std-ref">3.13   错误码定义</span></a></p></li>
+</ol>
+</div>
+</section>
+<section id="fat-progress-listener">
+<span id="id9"></span><h2><span class="sectnum">3.8</span> 耗时操作进度回调<a class="headerlink" href="#fat-progress-listener" title="Permalink to this headline"></a></h2>
+<div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="kd">public</span> <span class="kd">interface</span> <span class="nc">OnFatFileProgressListener</span> <span class="p">{</span>
+    <span class="cm">/**</span>
+<span class="cm">     * 开始</span>
+<span class="cm">     *</span>
+<span class="cm">     * @param filePath 文件路径</span>
+<span class="cm">     */</span>
+    <span class="kt">void</span> <span class="nf">onStart</span><span class="p">(</span><span class="n">String</span> <span class="n">filePath</span><span class="p">);</span>
+
+    <span class="cm">/**</span>
+<span class="cm">     * 进度回调</span>
+<span class="cm">     *</span>
+<span class="cm">     * @param progress 进度</span>
+<span class="cm">     */</span>
+    <span class="kt">void</span> <span class="nf">onProgress</span><span class="p">(</span><span class="kt">float</span> <span class="n">progress</span><span class="p">);</span>
+
+    <span class="cm">/**</span>
+<span class="cm">     * 结束</span>
+<span class="cm">     *</span>
+<span class="cm">     * @param result 结果码</span>
+<span class="cm">     */</span>
+    <span class="kt">void</span> <span class="nf">onStop</span><span class="p">(</span><span class="kt">int</span> <span class="n">result</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<ol class="arabic simple">
+<li><p>结果码参考 <a class="reference internal" href="#error-code"><span class="std std-ref">3.13   错误码定义</span></a></p></li>
+</ol>
+</div>
+</section>
+<section id="update-res-cb">
+<span id="id10"></span><h2><span class="sectnum">3.9</span> 升级资源回调<a class="headerlink" href="#update-res-cb" title="Permalink to this headline"></a></h2>
+<div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="kd">public</span> <span class="kd">interface</span> <span class="nc">OnUpdateResourceCallback</span> <span class="p">{</span>
+    <span class="cm">/**</span>
+<span class="cm">     * 升级开始回调</span>
+<span class="cm">     *</span>
+<span class="cm">     * @param filePath 文件路径</span>
+<span class="cm">     * @param total    升级资源总数</span>
+<span class="cm">     */</span>
+    <span class="kt">void</span> <span class="nf">onStart</span><span class="p">(</span><span class="n">String</span> <span class="n">filePath</span><span class="p">,</span> <span class="kt">int</span> <span class="n">total</span><span class="p">);</span>
+
+    <span class="cm">/**</span>
+<span class="cm">     * 升级进度回调</span>
+<span class="cm">     *</span>
+<span class="cm">     * @param index    升级资源序号</span>
+<span class="cm">     * @param filePath 升级资源路径</span>
+<span class="cm">     * @param progress 升级进度</span>
+<span class="cm">     */</span>
+    <span class="kt">void</span> <span class="nf">onProgress</span><span class="p">(</span><span class="kt">int</span> <span class="n">index</span><span class="p">,</span> <span class="n">String</span> <span class="n">filePath</span><span class="p">,</span> <span class="kt">float</span> <span class="n">progress</span><span class="p">);</span>
+
+    <span class="cm">/**</span>
+<span class="cm">     * 升级完成回调</span>
+<span class="cm">     *</span>
+<span class="cm">     * @param otaFilePath 固件升级文件路径</span>
+<span class="cm">     *                    &lt;p&gt;说明：若为空，则不需要进入升级流程，反正，则需要进行OTA升级&lt;/p&gt;</span>
+<span class="cm">     */</span>
+    <span class="kt">void</span> <span class="nf">onStop</span><span class="p">(</span><span class="n">String</span> <span class="n">otaFilePath</span><span class="p">);</span>
+
+    <span class="cm">/**</span>
+<span class="cm">     * 升级异常回调</span>
+<span class="cm">     *</span>
+<span class="cm">     * @param code    错误码</span>
+<span class="cm">     * @param message 错误信息</span>
+<span class="cm">     */</span>
+    <span class="kt">void</span> <span class="nf">onError</span><span class="p">(</span><span class="kt">int</span> <span class="n">code</span><span class="p">,</span> <span class="n">String</span> <span class="n">message</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<ol class="arabic simple">
+<li><p>结果码参考 <a class="reference internal" href="#error-code"><span class="std std-ref">3.13   错误码定义</span></a></p></li>
+</ol>
+</div>
+</section>
+<section id="record-interface">
+<span id="id11"></span><h2><span class="sectnum">3.10</span> 录音功能接口<a class="headerlink" href="#record-interface" title="Permalink to this headline"></a></h2>
+<p>RecordOpImpl.class</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 46%" />
+<col style="width: 12%" />
+<col style="width: 24%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>接口名</p></th>
+<th class="head"><p>参数</p></th>
+<th class="head"><p>返回值</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>getRcspOp</p></td>
+<td><div class="line-block">
+<div class="line">无</div>
+</div>
+</td>
+<td><p>RcspOpImpl</p></td>
+<td><p>获取当前RCSP操作实现类</p></td>
+</tr>
+<tr class="row-odd"><td><p>getConnectedDevice</p></td>
+<td><div class="line-block">
+<div class="line">无</div>
+</div>
+</td>
+<td><p>BluetoothDevice</p></td>
+<td><p>获取当前连接设备</p></td>
+</tr>
+<tr class="row-even"><td><p>getRecordState</p></td>
+<td><div class="line-block">
+<div class="line">无</div>
+</div>
+</td>
+<td><p>RecordState</p></td>
+<td><p>获取录音状态</p></td>
+</tr>
+<tr class="row-odd"><td><p>addOnRecordStateCallback</p></td>
+<td><div class="line-block">
+<div class="line">OnRecordStateCallback: <a class="reference internal" href="#record-state-cb"><span class="std std-ref">3.10.2   录音状态回调</span></a></div>
+</div>
+</td>
+<td><p>void</p></td>
+<td><p>添加录音状态回调</p></td>
+</tr>
+<tr class="row-even"><td><p>removeOnRecordStateCallback</p></td>
+<td><div class="line-block">
+<div class="line">OnRecordStateCallback: <a class="reference internal" href="#record-state-cb"><span class="std std-ref">3.10.2   录音状态回调</span></a></div>
+</div>
+</td>
+<td><p>void</p></td>
+<td><p>移除录音状态回调</p></td>
+</tr>
+<tr class="row-odd"><td><p>setSupportSyncIatText</p></td>
+<td><div class="line-block">
+<div class="line">boolean: 是否支持同步语音识别文本</div>
+</div>
+</td>
+<td><p>void</p></td>
+<td><p>(目前暂时无效)</p></td>
+</tr>
+<tr class="row-even"><td><p>setSupportSyncNlpText</p></td>
+<td><div class="line-block">
+<div class="line">boolean: 是否支持同步语义识别文本</div>
+</div>
+</td>
+<td><p>void</p></td>
+<td><p>(目前暂时无效)</p></td>
+</tr>
+<tr class="row-odd"><td><p>setSupportPlayTTS</p></td>
+<td><div class="line-block">
+<div class="line">boolean: 是否播放TTS</div>
+</div>
+</td>
+<td><p>void</p></td>
+<td><p>(目前暂时无效)</p></td>
+</tr>
+<tr class="row-even"><td><p>startRecord</p></td>
+<td><div class="line-block">
+<div class="line">device: 操作设备</div>
+<div class="line">RecordParam: 录音参数</div>
+<div class="line">OnOperationCallback&lt;Boolean&gt;: <a class="reference internal" href="#op-result-cb"><span class="std std-ref">3.7   操作结果回调</span></a></div>
+</div>
+</td>
+<td><p>void</p></td>
+<td><p>App端发起开始录音</p></td>
+</tr>
+<tr class="row-odd"><td><p>stopRecord</p></td>
+<td><div class="line-block">
+<div class="line">device: 操作设备</div>
+<div class="line">reason: 停止原因,0: 正常,1: 取消</div>
+<div class="line">isIatText: 是否同步语音识别文本</div>
+<div class="line">isNlpText: 是否同步语义识别文本</div>
+<div class="line">isTTS: 是否合成播放tts</div>
+<div class="line">OnOperationCallback&lt;Boolean&gt;: <a class="reference internal" href="#op-result-cb"><span class="std std-ref">3.7   操作结果回调</span></a></div>
+</div>
+</td>
+<td><p>void</p></td>
+<td><p>App端发起停止录音</p></td>
+</tr>
+<tr class="row-even"><td><p>release</p></td>
+<td><div class="line-block">
+<div class="line">无</div>
+</div>
+</td>
+<td><p>void</p></td>
+<td><p>释放</p></td>
+</tr>
+</tbody>
+</table>
+<section id="id12">
+<h3><span class="sectnum">3.10.1</span> 录音参数<a class="headerlink" href="#id12" title="Permalink to this headline"></a></h3>
+<div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="kd">public</span> <span class="kd">class</span> <span class="nc">RecordParam</span> <span class="p">{</span>
+    <span class="c1">//声音数据编码格式类型:pcm,speex,opus</span>
+    <span class="kd">public</span> <span class="kd">static</span> <span class="kd">final</span> <span class="kt">int</span> <span class="n">VOICE_TYPE_PCM</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+    <span class="kd">public</span> <span class="kd">static</span> <span class="kd">final</span> <span class="kt">int</span> <span class="n">VOICE_TYPE_SPEEX</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
+    <span class="kd">public</span> <span class="kd">static</span> <span class="kd">final</span> <span class="kt">int</span> <span class="n">VOICE_TYPE_OPUS</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span>
+    <span class="c1">//声音数据采样率类型:8k,16k</span>
+    <span class="kd">public</span> <span class="kd">static</span> <span class="kd">final</span> <span class="kt">int</span> <span class="n">SAMPLE_RATE_8K</span> <span class="o">=</span> <span class="mi">8</span><span class="p">;</span>
+    <span class="kd">public</span> <span class="kd">static</span> <span class="kd">final</span> <span class="kt">int</span> <span class="n">SAMPLE_RATE_16K</span> <span class="o">=</span> <span class="mi">16</span><span class="p">;</span>
+    <span class="c1">//断句方:dev,app</span>
+    <span class="kd">public</span> <span class="kd">static</span> <span class="kd">final</span> <span class="kt">int</span> <span class="n">VAD_WAY_DEVICE</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+    <span class="kd">public</span> <span class="kd">static</span> <span class="kd">final</span> <span class="kt">int</span> <span class="n">VAD_WAY_SDK</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
+    <span class="kd">private</span> <span class="kd">final</span> <span class="kt">int</span> <span class="n">voiceType</span><span class="p">;</span>
+    <span class="kd">private</span> <span class="kd">final</span> <span class="kt">int</span> <span class="n">sampleRate</span><span class="p">;</span>
+    <span class="kd">private</span> <span class="kd">final</span> <span class="kt">int</span> <span class="n">vadWay</span><span class="p">;</span>
+
+    <span class="kd">public</span> <span class="nf">RecordParam</span><span class="p">(</span><span class="kt">int</span> <span class="n">var1</span><span class="p">,</span> <span class="kt">int</span> <span class="n">var2</span><span class="p">,</span> <span class="kt">int</span> <span class="n">var3</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">this</span><span class="p">.</span><span class="na">voiceType</span> <span class="o">=</span> <span class="n">var1</span><span class="p">;</span>
+        <span class="k">this</span><span class="p">.</span><span class="na">sampleRate</span> <span class="o">=</span> <span class="n">var2</span><span class="p">;</span>
+        <span class="k">this</span><span class="p">.</span><span class="na">vadWay</span> <span class="o">=</span> <span class="n">var3</span><span class="p">;</span>
+    <span class="p">}</span>
+    <span class="c1">//声音数据编码格式类型:pcm,speex,opus</span>
+    <span class="kd">public</span> <span class="kt">int</span> <span class="nf">getVoiceType</span><span class="p">()</span> <span class="p">{</span>
+        <span class="k">return</span> <span class="k">this</span><span class="p">.</span><span class="na">voiceType</span><span class="p">;</span>
+    <span class="p">}</span>
+    <span class="c1">//声音数据采样率类型:8k,16k</span>
+    <span class="kd">public</span> <span class="kt">int</span> <span class="nf">getSampleRate</span><span class="p">()</span> <span class="p">{</span>
+        <span class="k">return</span> <span class="k">this</span><span class="p">.</span><span class="na">sampleRate</span><span class="p">;</span>
+    <span class="p">}</span>
+    <span class="c1">//断句方:dev,app</span>
+    <span class="kd">public</span> <span class="kt">int</span> <span class="nf">getVadWay</span><span class="p">()</span> <span class="p">{</span>
+        <span class="k">return</span> <span class="k">this</span><span class="p">.</span><span class="na">vadWay</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="kd">public</span> <span class="n">String</span> <span class="nf">toString</span><span class="p">()</span> <span class="p">{</span>
+        <span class="k">return</span> <span class="s">&quot;RecordParam{voiceType=&quot;</span> <span class="o">+</span> <span class="k">this</span><span class="p">.</span><span class="na">voiceType</span> <span class="o">+</span> <span class="s">&quot;, sampleRate=&quot;</span> <span class="o">+</span> <span class="k">this</span><span class="p">.</span><span class="na">sampleRate</span> <span class="o">+</span> <span class="s">&quot;, vadWay=&quot;</span> <span class="o">+</span> <span class="k">this</span><span class="p">.</span><span class="na">vadWay</span> <span class="o">+</span> <span class="sc">&#39;}&#39;</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="record-state-cb">
+<span id="id13"></span><h3><span class="sectnum">3.10.2</span> 录音状态回调<a class="headerlink" href="#record-state-cb" title="Permalink to this headline"></a></h3>
+<div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="kd">public</span> <span class="kd">interface</span> <span class="nc">OnRecordStateCallback</span> <span class="p">{</span>
+
+    <span class="cm">/**</span>
+<span class="cm">     * 录音状态改变回调</span>
+<span class="cm">     * @param state  录音状态</span>
+<span class="cm">     */</span>
+    <span class="kt">void</span> <span class="nf">onStateChange</span><span class="p">(</span><span class="n">BluetoothDevice</span> <span class="n">device</span><span class="p">,</span> <span class="n">RecordState</span> <span class="n">state</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id14">
+<h3><span class="sectnum">3.10.3</span> 录音状态<a class="headerlink" href="#id14" title="Permalink to this headline"></a></h3>
+<div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="kd">public</span> <span class="kd">class</span> <span class="nc">RecordState</span> <span class="p">{</span>
+    <span class="c1">//录音状态-默认</span>
+    <span class="kd">public</span> <span class="kd">static</span> <span class="kd">final</span> <span class="kt">int</span> <span class="n">RECORD_STATE_IDLE</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+    <span class="c1">//录音状态-开始录音</span>
+    <span class="kd">public</span> <span class="kd">static</span> <span class="kd">final</span> <span class="kt">int</span> <span class="n">RECORD_STATE_START</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
+    <span class="c1">//录音状态-正在录音</span>
+    <span class="kd">public</span> <span class="kd">static</span> <span class="kd">final</span> <span class="kt">int</span> <span class="n">RECORD_STATE_WORKING</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span>
+    <span class="c1">//录音结束-正常</span>
+    <span class="kd">public</span> <span class="kd">static</span> <span class="kd">final</span> <span class="kt">int</span> <span class="n">REASON_NORMAL</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+    <span class="c1">//录音结束-取消</span>
+    <span class="kd">public</span> <span class="kd">static</span> <span class="kd">final</span> <span class="kt">int</span> <span class="n">REASON_STOP</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
+    <span class="c1">//当前录音状态</span>
+    <span class="kd">private</span> <span class="kt">int</span> <span class="n">state</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+    <span class="c1">//当前录音参数</span>
+    <span class="kd">private</span> <span class="n">RecordParam</span> <span class="n">recordParam</span><span class="p">;</span>
+    <span class="c1">//当前录音数据块</span>
+    <span class="kd">private</span> <span class="kt">byte</span><span class="o">[]</span> <span class="n">voiceDataBlock</span><span class="p">;</span>
+    <span class="c1">//录音结束-结束原因</span>
+    <span class="kd">private</span> <span class="kt">int</span> <span class="n">reason</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+    <span class="kd">private</span> <span class="kt">byte</span><span class="o">[]</span> <span class="n">voiceData</span><span class="p">;</span>
+    <span class="c1">//录音异常消息</span>
+    <span class="kd">private</span> <span class="n">String</span> <span class="n">message</span><span class="p">;</span>
+    <span class="c1">//是否同步语音识别文本</span>
+    <span class="kd">private</span> <span class="kt">boolean</span> <span class="n">isSyncIatText</span> <span class="o">=</span> <span class="kc">false</span><span class="p">;</span>
+    <span class="c1">//是否同步语义识别文本</span>
+    <span class="kd">private</span> <span class="kt">boolean</span> <span class="n">isSyncNlpText</span> <span class="o">=</span> <span class="kc">false</span><span class="p">;</span>
+    <span class="c1">//是否合成播放tts</span>
+    <span class="kd">private</span> <span class="kt">boolean</span> <span class="n">isPlayTTS</span> <span class="o">=</span> <span class="kc">false</span><span class="p">;</span>
+
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="large-data-transfer">
+<span id="id15"></span><h2><span class="sectnum">3.11</span> 大数据传输接口<a class="headerlink" href="#large-data-transfer" title="Permalink to this headline"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 46%" />
+<col style="width: 12%" />
+<col style="width: 24%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>接口名</p></th>
+<th class="head"><p>参数</p></th>
+<th class="head"><p>返回值</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>sendLargeData</p></td>
+<td><div class="line-block">
+<div class="line">SendParams: 发送参数, <a class="reference internal" href="#send-param"><span class="std std-ref">3.11.1   SendParams</span></a></div>
+<div class="line">OnDataEventCallback: 数据事件回调, <a class="reference internal" href="#data-event-callback"><span class="std std-ref">3.11.2   OnDataEventCallback</span></a></div>
+</div>
+</td>
+<td><p>void</p></td>
+<td><p>发送大数据</p></td>
+</tr>
+<tr class="row-odd"><td><p>readLargeData</p></td>
+<td><div class="line-block">
+<div class="line">DataParams: 读取数据参数</div>
+<div class="line">OnDataEventCallback: 数据事件回调, <a class="reference internal" href="#data-event-callback"><span class="std std-ref">3.11.2   OnDataEventCallback</span></a></div>
+</div>
+</td>
+<td><p>void</p></td>
+<td><p>读取大数据
+<code class="docutils literal notranslate"><span class="pre">暂不支持</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<section id="sendparams">
+<span id="send-param"></span><h3><span class="sectnum">3.11.1</span> SendParams<a class="headerlink" href="#sendparams" title="Permalink to this headline"></a></h3>
+<div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="kd">public</span> <span class="kd">class</span> <span class="nc">SendParams</span> <span class="p">{</span>
+
+    <span class="c1">//数据类型</span>
+    <span class="kd">private</span> <span class="kd">final</span> <span class="kt">int</span> <span class="n">dataType</span><span class="p">;</span>
+    <span class="c1">//协议版本</span>
+    <span class="kd">private</span> <span class="kd">final</span> <span class="kt">int</span> <span class="n">version</span><span class="p">;</span>
+    <span class="c1">//每次发送数据限制大小(请求值)</span>
+    <span class="kd">private</span> <span class="kt">int</span> <span class="n">sendLimit</span><span class="p">;</span>
+    <span class="c1">//每次接收数据限制大小(请求值)</span>
+    <span class="kd">private</span> <span class="kt">int</span> <span class="n">receiveLimit</span><span class="p">;</span>
+    <span class="c1">//发送数据</span>
+    <span class="kd">private</span> <span class="kd">final</span> <span class="kt">byte</span><span class="o">[]</span> <span class="n">data</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="ondataeventcallback">
+<span id="data-event-callback"></span><h3><span class="sectnum">3.11.2</span> OnDataEventCallback<a class="headerlink" href="#ondataeventcallback" title="Permalink to this headline"></a></h3>
+<div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="kd">public</span> <span class="kd">interface</span> <span class="nc">OnDataEventCallback</span> <span class="p">{</span>
+ <span class="cm">/**</span>
+<span class="cm">  * 回调传输开始</span>
+<span class="cm">  *</span>
+<span class="cm">  * @param way 传输方式</span>
+<span class="cm">  */</span>
+ <span class="kt">void</span> <span class="nf">onBegin</span><span class="p">(</span><span class="kt">int</span> <span class="n">way</span><span class="p">);</span>
+
+ <span class="cm">/**</span>
+<span class="cm">  * 回调传输进度</span>
+<span class="cm">  *</span>
+<span class="cm">  * @param progress 进度</span>
+<span class="cm">  */</span>
+ <span class="kt">void</span> <span class="nf">onProgress</span><span class="p">(</span><span class="kt">float</span> <span class="n">progress</span><span class="p">);</span>
+
+ <span class="cm">/**</span>
+<span class="cm">  * 回调传输完成</span>
+<span class="cm">  *</span>
+<span class="cm">  * @param type 数据类型</span>
+<span class="cm">  * @param data 数据</span>
+<span class="cm">  */</span>
+ <span class="kt">void</span> <span class="nf">onStop</span><span class="p">(</span><span class="kt">int</span> <span class="n">type</span><span class="p">,</span> <span class="kt">byte</span><span class="o">[]</span> <span class="n">data</span><span class="p">);</span>
+
+ <span class="cm">/**</span>
+<span class="cm">  * 回调传输错误</span>
+<span class="cm">  *</span>
+<span class="cm">  * @param error 错误信息</span>
+<span class="cm">  */</span>
+ <span class="kt">void</span> <span class="nf">onError</span><span class="p">(</span><span class="n">BaseError</span> <span class="n">error</span><span class="p">);</span>
+ <span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="response-state">
+<span id="id16"></span><h2><span class="sectnum">3.12</span> 回复状态码<a class="headerlink" href="#response-state" title="Permalink to this headline"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 29%" />
+<col style="width: 71%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>码值</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0</p></td>
+<td><p>成功状态</p></td>
+</tr>
+<tr class="row-odd"><td><p>1</p></td>
+<td><p>失败状态</p></td>
+</tr>
+<tr class="row-even"><td><p>2</p></td>
+<td><p>未知命令</p></td>
+</tr>
+<tr class="row-odd"><td><p>3</p></td>
+<td><p>繁忙状态</p></td>
+</tr>
+<tr class="row-even"><td><p>4</p></td>
+<td><p>没有资源</p></td>
+</tr>
+<tr class="row-odd"><td><p>5</p></td>
+<td><p>CRC校验失败</p></td>
+</tr>
+<tr class="row-even"><td><p>6</p></td>
+<td><p>全部数据CRC校验失败</p></td>
+</tr>
+<tr class="row-odd"><td><p>7</p></td>
+<td><p>参数错误</p></td>
+</tr>
+<tr class="row-even"><td><p>8</p></td>
+<td><p>回复数据超出限制</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="error-code">
+<span id="id17"></span><h2><span class="sectnum">3.13</span> 错误码定义<a class="headerlink" href="#error-code" title="Permalink to this headline"></a></h2>
+<p><strong>统一错误为 WatchError类</strong></p>
+<section id="id18">
+<h3><span class="sectnum">3.13.1</span> 通用错误码<a class="headerlink" href="#id18" title="Permalink to this headline"></a></h3>
+<p><strong>范围: 0x1000-0x1FFF (4096-8191)</strong></p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 41%" />
+<col style="width: 19%" />
+<col style="width: 41%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>名称</p></th>
+<th class="head"><p>码值</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>WatchError#ERR_NONE</p></td>
+<td><p>0x0(0)</p></td>
+<td><p>操作成功(Success)</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><br /></div>
+</div>
+</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>WatchError#ERR_INVALID_PARAMETER</p></td>
+<td><p>0x1001(4097)</p></td>
+<td><p>无效参数(Invalid Parameter)</p></td>
+</tr>
+<tr class="row-odd"><td><p>WatchError#ERR_CANCEL_OP</p></td>
+<td><p>0x1002(4098)</p></td>
+<td><p>取消操作(Cancel Operation)</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><br /></div>
+</div>
+</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>WatchError#ERR_IN_PROGRESS</p></td>
+<td><p>0x1100(4352)</p></td>
+<td><p>操作进行中(Task is in progress.)</p></td>
+</tr>
+<tr class="row-even"><td><p>WatchError#ERR_FUNC_NOT_SUPPORT</p></td>
+<td><p>0x1101(4353)</p></td>
+<td><p>功能不支持(Feature not supported.)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id19">
+<h3><span class="sectnum">3.13.2</span> 连接错误码<a class="headerlink" href="#id19" title="Permalink to this headline"></a></h3>
+<p><strong>范围: 0x2000-0x2FFF (8192-12287)</strong></p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 32%" />
+<col style="width: 15%" />
+<col style="width: 53%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>名称</p></th>
+<th class="head"><p>码值</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>WatchError#ERR_REMOTE_NOT_CONNECT</p></td>
+<td><p>0x2000(8192)</p></td>
+<td><p>远端设备未连接(The remote device is not connected.)</p></td>
+</tr>
+<tr class="row-odd"><td><p>WatchError#ERR_DEVICE_NOT_MATCH</p></td>
+<td><p>0x2001(8193)</p></td>
+<td><p>操作设备不一致(The device is not the same as the device in use.)</p></td>
+</tr>
+<tr class="row-even"><td><p>WatchError#ERR_USE_SYSTEM_API</p></td>
+<td><p>0x2002(8194)</p></td>
+<td><p>调用系统接口失败(Failed to use system reflection function.)</p></td>
+</tr>
+<tr class="row-odd"><td><p>WatchError#ERR_AUTH_DEVICE</p></td>
+<td><p>0x2003(8195)</p></td>
+<td><p>设备认证失败(Failed to auth device.)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id20">
+<h3><span class="sectnum">3.13.3</span> 通讯错误码<a class="headerlink" href="#id20" title="Permalink to this headline"></a></h3>
+<p><strong>范围: 0x3000-0x3FFF (12288-16383)</strong></p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 35%" />
+<col style="width: 16%" />
+<col style="width: 49%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>名称</p></th>
+<th class="head"><p>码值</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>WatchError#ERR_CMD_SEND</p></td>
+<td><p>0x3000(12288)</p></td>
+<td><p>命令发送失败(Command sending failed.)</p></td>
+</tr>
+<tr class="row-odd"><td><p>WatchError#ERR_PARSE_DATA</p></td>
+<td><p>0x3001(12289)</p></td>
+<td><p>解析数据异常(Failed to parse RCSP data.)</p></td>
+</tr>
+<tr class="row-even"><td><p>WatchError#ERR_RESPONSE_TIMEOUT</p></td>
+<td><p>0x3002(12290)</p></td>
+<td><p>等待设备回复命令超时(Waiting for a reply packet timed out.)</p></td>
+</tr>
+<tr class="row-odd"><td><p>WatchError#ERR_SYSTEM_BUSY</p></td>
+<td><p>0x3003(12291)</p></td>
+<td><p>系统繁忙(System is busy.)</p></td>
+</tr>
+<tr class="row-even"><td><p>WatchError#ERR_RESPONSE_BAD_STATUS</p></td>
+<td><p>0x3004(12292)</p></td>
+<td><p>设备返回失败状态(Device returns a failed state.)</p></td>
+</tr>
+<tr class="row-odd"><td><p>WatchError#ERR_RESPONSE_BAD_RESULT</p></td>
+<td><p>0x3005(12293)</p></td>
+<td><p>设备返回失败结果(Device returns a failure result.)</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><br /></div>
+</div>
+</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>WatchError#ERR_CRC_CHECK</p></td>
+<td><p>0x3100(12544)</p></td>
+<td><p>CRC校验失败(CRC is error.)</p></td>
+</tr>
+<tr class="row-even"><td><p>WatchError#ERR_DEVICE_IN_CALLING</p></td>
+<td><p>0x3101(12545)</p></td>
+<td><p>设备处于通话状态(The device is in calling.)</p></td>
+</tr>
+<tr class="row-odd"><td><p>WatchError#ERR_OP_NOT_ALLOW</p></td>
+<td><p>0x3102(12546)</p></td>
+<td><p>操作不被允许(The operation is not allowed.)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="file-op-err-code">
+<span id="id21"></span><h3><span class="sectnum">3.13.4</span> 文件操作错误码<a class="headerlink" href="#file-op-err-code" title="Permalink to this headline"></a></h3>
+<p><strong>范围: 0x4000-0x4FFF (16384-20479)</strong></p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 15%" />
+<col style="width: 51%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>名称</p></th>
+<th class="head"><p>码值</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>WatchError#ERR_STORAGE_OFFLINE</p></td>
+<td><p>0x4000(16384)</p></td>
+<td><p>存储设备下线(Storage offline.)</p></td>
+</tr>
+<tr class="row-odd"><td><p>WatchError#ERR_FILE_BROWSING</p></td>
+<td><p>0x4001(16385)</p></td>
+<td><p>文件浏览中(File browsing.)</p></td>
+</tr>
+<tr class="row-even"><td><p>WatchError#ERR_DATA_LOAD_COMPLETE</p></td>
+<td><p>0x4002(16386)</p></td>
+<td><p>数据加载完成(File data is loaded.)</p></td>
+</tr>
+<tr class="row-odd"><td><p>WatchError#ERR_MISSING_FILE_DATA</p></td>
+<td><p>0x4003(16387)</p></td>
+<td><p>丢失文件数据(Missing file data.)</p></td>
+</tr>
+<tr class="row-even"><td><p>WatchError#ERR_DIR_TOO_DEEP</p></td>
+<td><p>0x4004(16388)</p></td>
+<td><p>文件夹层级过深(Directory hierarchy is too deep.)</p></td>
+</tr>
+<tr class="row-odd"><td><p>WatchError#ERR_IO_EXCEPTION</p></td>
+<td><p>0x4005(16389)</p></td>
+<td><p>读写异常(IO Exception.)</p></td>
+</tr>
+<tr class="row-even"><td><p>WatchError#ERR_FILE_NOT_IN_STORAGE</p></td>
+<td><p>0x4006(16390)</p></td>
+<td><p>文件与存储器不一致(File does not match storage.)</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><br /></div>
+</div>
+</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>WatchError#ERR_FAT_DISK</p></td>
+<td><p>0x4101(16641)</p></td>
+<td><p>系统IO读写异常(A hard error occurred in the low level disk I/O layer.)</p></td>
+</tr>
+<tr class="row-odd"><td><p>WatchError#ERR_FAT_INIT</p></td>
+<td><p>0x4102(16642)</p></td>
+<td><p>断言失败(Assertion failed.)</p></td>
+</tr>
+<tr class="row-even"><td><p>WatchError#ERR_FAT_NOT_READY</p></td>
+<td><p>0x4103(16643)</p></td>
+<td><p>驱动未工作(The physical drive cannot work.)</p></td>
+</tr>
+<tr class="row-odd"><td><p>WatchError#ERR_FAT_NO_FILE</p></td>
+<td><p>0x4104(16644)</p></td>
+<td><p>未找到文件(Could not find the file.)</p></td>
+</tr>
+<tr class="row-even"><td><p>WatchError#ERR_FAT_NO_PATH</p></td>
+<td><p>0x4105(16645)</p></td>
+<td><p>未找到路径(Could not find the path.)</p></td>
+</tr>
+<tr class="row-odd"><td><p>WatchError#ERR_FAT_INVALID_NAME</p></td>
+<td><p>0x4106(16646)</p></td>
+<td><p>路径名称无效(The path name format is invalid.)</p></td>
+</tr>
+<tr class="row-even"><td><p>WatchError#ERR_FAT_DENIED</p></td>
+<td><p>0x4107(16647)</p></td>
+<td><p>拒绝访问(Access denied due to prohibited access or directory full.)</p></td>
+</tr>
+<tr class="row-odd"><td><p>WatchError#ERR_FAT_EXIST</p></td>
+<td><p>0x4108(16648)</p></td>
+<td><p>禁止访问(Access denied due to prohibited access.)</p></td>
+</tr>
+<tr class="row-even"><td><p>WatchError#ERR_FAT_INVALID_OBJECT</p></td>
+<td><p>0x4109(16649)</p></td>
+<td><p>文件/目录无效(The file/directory object is invalid.)</p></td>
+</tr>
+<tr class="row-odd"><td><p>WatchError#ERR_FAT_WRITE_PROTECTED</p></td>
+<td><p>0x410A(16650)</p></td>
+<td><p>写保护(The physical drive is write protected.)</p></td>
+</tr>
+<tr class="row-even"><td><p>WatchError#ERR_FAT_INVALID_DRIVE</p></td>
+<td><p>0x410B(16651)</p></td>
+<td><p>盘号无效(The logical drive number is invalid.)</p></td>
+</tr>
+<tr class="row-odd"><td><p>WatchError#ERR_FAT_NOT_ENABLED</p></td>
+<td><p>0x410C(16652)</p></td>
+<td><p>该卷没有工作区域(The volume has no work area.)</p></td>
+</tr>
+<tr class="row-even"><td><p>WatchError#ERR_FAT_NO_FILESYSTEM</p></td>
+<td><p>0x410D(16653)</p></td>
+<td><p>缺失系统配置(There is no valid FAT volume.)</p></td>
+</tr>
+<tr class="row-odd"><td><p>WatchError#ERR_FAT_MKFS_ABORTED</p></td>
+<td><p>0x410E(16654)</p></td>
+<td><p>创建目录被中止(The f_mkfs() aborted due to any problem.)</p></td>
+</tr>
+<tr class="row-even"><td><p>WatchError#ERR_FAT_TIMEOUT</p></td>
+<td><p>0x410F(16655)</p></td>
+<td><p>访问超时(Could not get a grant to access the volume within defined period.)</p></td>
+</tr>
+<tr class="row-odd"><td><p>WatchError#ERR_FAT_LOCKED</p></td>
+<td><p>0x4110(16656)</p></td>
+<td><p>操作被阻塞(The operation is rejected according to the file sharing policy.)</p></td>
+</tr>
+<tr class="row-even"><td><p>WatchError#ERR_FAT_NOT_ENOUGH_CORE</p></td>
+<td><p>0x4111(16657)</p></td>
+<td><p>分配空间失败(LFN working buffer could not be allocated.)</p></td>
+</tr>
+<tr class="row-odd"><td><p>WatchError#ERR_FAT_TOO_MANY_OPEN_FILES</p></td>
+<td><p>0x4112(16658)</p></td>
+<td><p>打开文件超过限制(Number of open files &gt; FF_FS_LOCK.)</p></td>
+</tr>
+<tr class="row-even"><td><p>WatchError#ERR_FAT_INVALID_PARAMETER</p></td>
+<td><p>0x4113(16659)</p></td>
+<td><p>输入参数无效(Given parameter is invalid.)</p></td>
+</tr>
+<tr class="row-odd"><td><p>WatchError#ERR_FAT_TOO_BIG</p></td>
+<td><p>0x4114(16660)</p></td>
+<td><div class="line-block">
+<div class="line">文件过大,剩余空间不足以添加(Image size to big, do not to support big size image.)</div>
+<div class="line">答疑参考 <a class="reference internal" href="../../Other/question_answer.html#question-2-2-2"><span class="std std-ref">2.2.2 插入表盘， 返回错误码: WatchError#ERR_FAT_TOO_BIG</span></a></div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><br /></div>
+</div>
+</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>WatchError#ERR_FAT_JNI_INIT</p></td>
+<td><p>0x4116(16662)</p></td>
+<td><p>手表系统未初始化(Watch system has not been initialized.)</p></td>
+</tr>
+<tr class="row-even"><td><p>WatchError#ERR_FAT_WRITE</p></td>
+<td><p>0x4117(16663)</p></td>
+<td><p>写数据失败(Write data failed.)</p></td>
+</tr>
+<tr class="row-odd"><td><p>WatchError#ERR_FAT_READ</p></td>
+<td><p>0x4118(16664)</p></td>
+<td><p>读数据失败(Read data failed.)</p></td>
+</tr>
+<tr class="row-even"><td><p>WatchError#ERR_FAT_SYNC</p></td>
+<td><p>0x4119(16665)</p></td>
+<td><p>同步数据失败(Sync data error.)</p></td>
+</tr>
+<tr class="row-odd"><td><p>WatchError#ERR_FAT_BEGIN</p></td>
+<td><p>0x411B(16667)</p></td>
+<td><p>流程开始出错(Process start error.)</p></td>
+</tr>
+<tr class="row-even"><td><p>WatchError#ERR_FAT_END</p></td>
+<td><p>0x411C(16668)</p></td>
+<td><p>流程结束出错(Process end error.)</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><br /></div>
+</div>
+</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>WatchError#ERR_VERSION_NOT_MATCH</p></td>
+<td><p>0x4200(16896)</p></td>
+<td><div class="line-block">
+<div class="line">文件信息不匹配(File information does not match.)</div>
+<div class="line">答疑参考 <a class="reference internal" href="../../Other/question_answer.html#question-2-2-1"><span class="std std-ref">2.2.1 插入表盘，返回错误码: WatchError#ERR_VERSION_NOT_MATCH</span></a></div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>WatchError#ERR_SPACE_TO_UPDATE</p></td>
+<td><p>0x4201(16897)</p></td>
+<td><div class="line-block">
+<div class="line">剩余空间不足以更新(Insufficient space to update multiple files.)</div>
+<div class="line">答疑参考 <a class="reference internal" href="../../Other/question_answer.html#question-2-5-1"><span class="std std-ref">2.5.1 更新资源，返回错误码: WatchError#ERR_SPACE_TO_UPDATE</span></a></div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>WatchError#ERR_RENAME_FILE</p></td>
+<td><p>0x4202(16898)</p></td>
+<td><p>重命名失败(Failed to rename the file.)</p></td>
+</tr>
+<tr class="row-odd"><td><p>WatchError#ERR_DATA_OVER_LIMIT</p></td>
+<td><p>0x4203(16899)</p></td>
+<td><p>数据长度越界(The data sent exceeds the limit.)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id22">
+<h3><span class="sectnum">3.13.5</span> 网络模块错误码<a class="headerlink" href="#id22" title="Permalink to this headline"></a></h3>
+<p><strong>范围: 0x5000-0x5FFF (20480-24575)</strong></p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 15%" />
+<col style="width: 51%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>名称</p></th>
+<th class="head"><p>码值</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>WatchError#ERR_NETWORK_OTA_UNKNOWN</p></td>
+<td><p>0x5000(20480)</p></td>
+<td><p>未定义的升级错误码(Undefined upgrade error code.)</p></td>
+</tr>
+<tr class="row-odd"><td><p>WatchError#ERR_NETWORK_OTA_FAILED</p></td>
+<td><p>0x5001(20481)</p></td>
+<td><p>网络模块升级失败(Network module upgrade failed.)</p></td>
+</tr>
+<tr class="row-even"><td><p>WatchError#ERR_NETWORK_OTA_TIMEOUT</p></td>
+<td><p>0x5002(20482)</p></td>
+<td><p>网络模块升级超时(Network module upgrade timeout.)</p></td>
+</tr>
+<tr class="row-odd"><td><p>WatchError#ERR_NETWORK_OTA_WAITING_COMMAND_TIMEOUT</p></td>
+<td><p>0x5003(20483)</p></td>
+<td><p>等待升级命令超时(Network module timeout waiting for upgrade command.)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="function_desc.html" class="btn btn-neutral float-left" title="2 功能说明" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../../Other/online.html" class="btn btn-neutral float-right" title="线上视频教程" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, 珠海市杰理科技股份有限公司.
+      <span class="lastupdated">Last updated on Apr 29, 2025.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

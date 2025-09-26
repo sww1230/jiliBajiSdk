@@ -1,0 +1,78 @@
+.. _devlopment_debug:
+
+测试调试
+=====================================
+
+1. 打印文件输出
+-------------------------------------         
+
+.. code-block:: java
+
+    JL_Log.setTagPrefix("health"); //设置log的标识
+    //log配置
+    //context    --- 上下文，建议是getApplicationContext()
+    //islog      --- 是否输出打印，建议是开发时打开，发布时关闭
+    //isSaveFile --- 是否保存log文件，建议是开发时打开，发布时关闭
+    JL_Log.configureLog(context, BuildConfig.DEBUG, BuildConfig.DEBUG);
+    
+
+.. note:: 
+    | 1. 建议在Application中设置打印输出
+    | 2. debug版本默认开启打印, release版本默认关闭打印
+    | 3. 客户可以在demo工程配置是否开启debug调试
+
+
+多个杰理库同时使用时, 可以按如下设置: 
+
+.. code-block:: java
+
+    //是否开启杰理连接库的打印
+    com.jieli.bluetooth_connect.util.JL_Log.setLog(BuildConfig.DEBUG);
+    if(BuildConfig.DEBUG ){//如果开启，把杰理连接库的打印输出到杰理健康的输出文件中
+        com.jieli.bluetooth_connect.util.JL_Log.setLogOutput(new com.jieli.bluetooth_connect.util.JL_Log.ILogOutput() {
+            @Override
+            public void output(String logcat) {
+                //此处回调杰理连接库的打印信息
+                JL_Log.addLogOutput(logcat); //添加到杰理健康库的输出文件中
+            }
+        });
+    }
+
+
+
+2. 打印文件
+---------------------------------------
+
+1. 打印文件格式
+
+   格式：[tag_prefix]_log_[timestamp].txt
+
+* tag_prefix : 标识前缀  -- 比如: health
+* timestamp: 时间戳
+
+
+.. code-block:: sh
+
+    例如: health_log_20220113093020.432.txt ==> 健康SDK打印文件, 创建时间: 2022/01/13 09:30:20
+
+
+2. 文件存储路径
+
+   位置: 手机根目录/Android/data/[包名]/files/logcat/
+
+* 包名: 应用包名, 比如: com.jieli.healthaide
+
+.. code-block:: sh
+
+    举例: 手机根目录/Android/data/com.jieli.healthaide/files/logcat/
+
+
+3. 异常处理步骤
+----------------------------------------
+
+.. important::
+    | 前提: 出现异常情况后, 退出APP
+    | 1. **简单描述问题现象 (必要)**
+    | 2. **提供最接近时间戳的log文件 (必要)**
+    | 3. 提供现象的截图或者视频
+

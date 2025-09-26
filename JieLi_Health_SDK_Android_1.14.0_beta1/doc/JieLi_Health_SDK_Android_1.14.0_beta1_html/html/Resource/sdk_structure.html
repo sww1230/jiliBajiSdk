@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SDK开发包介绍 &mdash; 杰理健康开发文档(Android) 1.14.0_beta1 documentation</title>
+      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/graphviz.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/copybutton.css" type="text/css" />
+      <link rel="stylesheet" href="https://doc.zh-jieli.com/Apps/static/css/custom.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+        <script src="../_static/jquery.js"></script>
+        <script src="../_static/underscore.js"></script>
+        <script src="../_static/doctools.js"></script>
+        <script src="../_static/clipboard.min.js"></script>
+        <script src="../_static/copybutton.js"></script>
+        <script src="https://doc.zh-jieli.com/Apps/static/js/custom.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="1 接入流程" href="../Development/health/import.html" />
+    <link rel="prev" title="SDK说明" href="../Framework/framework.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+            <a href="../index.html" class="icon icon-home"> 杰理健康开发文档(Android)
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">开发框架</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Framework/framework.html">SDK说明</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工程介绍</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">SDK开发包介绍</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id1">1.1 开发资料文件结构</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id2">1.2 示例工程结构</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">1.3 功能实现参考</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id4">1.3.1 参考示例代码</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发说明</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Development/health/import.html"><span class="sectnum">1</span> 接入流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/health/function_desc.html"><span class="sectnum">2</span> 功能说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/health/interface_desc.html"><span class="sectnum">3</span> 接口说明</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Other/online.html">线上视频教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Other/debug.html">测试调试</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Other/question_answer.html">常见问题答疑</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Other/publish_record.html">发布记录</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">杰理健康开发文档(Android)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home"></a> &raquo;</li>
+      <li>SDK开发包介绍</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="sdk">
+<h1>SDK开发包介绍<a class="headerlink" href="#sdk" title="Permalink to this headline"></a></h1>
+<section id="id1">
+<h2>1.1 开发资料文件结构<a class="headerlink" href="#id1" title="Permalink to this headline"></a></h2>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>apk  ---  测试APK文件夹
+ ├── app  --- 宜动健康测试APK
+ ├── tool --- 手表测试工具APK
+code ---  参考源码工程文件夹
+ ├── app  --- 宜动健康源码工程
+ ├── tool --- 手表测试工具源码工程
+doc ---  开发文档文件夹
+ ├── 杰理OTA外接库<span class="o">(</span>Android<span class="o">)</span>开发文档
+ ├── 杰理健康SDK<span class="o">(</span>Android<span class="o">)</span>开发说明
+ ├── 杰理连接库<span class="o">(</span>Android<span class="o">)</span>开发文档
+libs --- 核心库文件夹
+ ├── ALi
+ <span class="p">|</span>    └── AliAgent-release-4.3.7-202408021708  --- 支付宝认证库
+ ├── JL
+      ├── jldecryption_v0.3-release            --- 加密相关
+      ├── jl_bluetooth_connect_V1.3.5_10312    --- 蓝牙连接相关
+      ├── jl_health_http_V1.4.0_10310-release  --- 杰理健康服务器相关
+      ├── jl_rcsp_V0.7.2_526-release           --- 基础协议相关
+      ├── JL_Watch_V1.13.1_11213-release       --- 杰理健康相关
+      ├── jl_bt_ota_V1.10.0_10930_release      --- 杰理OTA相关
+      ├── jl_audio_decode_V1.1.0               --- 杰理Opus和Speex音频解码库
+      └── BmpConvert_V1.4.0_10400-release      --- 杰理图像转换相关
+  <span class="p">|</span>
+ ReadMe.txt                             --- 开发必读
+</pre></div>
+</div>
+</section>
+<section id="id2">
+<h2>1.2 示例工程结构<a class="headerlink" href="#id2" title="Permalink to this headline"></a></h2>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>com
+└── jieli
+      └──healthaide     --- 包名
+            └── data    --- 数据层
+                  ├── dao     --- 数据库操作
+                  ├── db      --- 数据库管理
+                  ├── entity  --- 数据库表格
+                  ├── vo      --- 健康数据解析器<span class="o">(</span>V0版本<span class="o">)</span>
+            ├── tool    --- 功能辅助层
+                  ├── aiui          --- ai云服务
+                  ├── bluetooth     --- 蓝牙连接管理
+                  ├── config        --- 配置
+                  ├── customdial    --- 自定义表盘背景
+                  ├── <span class="nb">history</span>       --- 历史记录管理
+                  ├── http          --- 第三方HTTP接口
+                  ├── iot           --- 阿里IOT
+                  ├── net           --- 网络监测
+                  ├── notification  --- 通知信息
+                  ├── permission    --- 权限
+                  ├── phone         --- 电话状态
+                  ├── ring          --- 铃声操作管理
+                  ├── <span class="nb">test</span>          --- 测试功能
+                  ├── unit          --- 单位管理
+                  ├── upgrade       --- OTA功能实现
+                  ├── watch         --- 健康操作实现<span class="o">(</span>表盘操作, 健康数据, 状态同步等<span class="o">)</span>
+            ├── ui     --- UI层
+                  ├── base         --- UI基类
+                  ├── device       --- 设备操作UI
+                        ├── adapter    --- 适配器
+                        ├── add        --- 添加设备
+                        ├── alarm      --- 闹钟管理
+                        ├── aicloud    --- AI云服务
+                        ├── bean       --- 数据模型
+                        ├── contact    --- 联系人管理
+                        ├── file       --- 文件浏览
+                        ├── health     --- 健康设置
+                        ├── more       --- 更多功能
+                        ├── music      --- 音乐文件传输
+                        ├── nfc        --- NFC功能
+                        ├── upgrade    --- OTA升级
+                        ├── util       --- 工具
+                        └── Fragments  --- 界面
+                  ├── dialog        --- 弹窗
+                  ├── health        --- 健康数据统计
+                  ├── home          --- 主界面
+                  ├── login         --- 登录功能
+                  ├── mine          --- 我的界面
+                  ├── service       --- 服务
+                  ├── sports        --- 运动界面
+                  ├── <span class="nb">test</span>          --- 测试功能
+                  ├── widget        --- 自定义控件
+                  └── Activitys     --- 界面
+            ├── util   --- 工具层
+            └── Application  --- 应用层
+</pre></div>
+</div>
+</section>
+<section id="id3">
+<h2>1.3 功能实现参考<a class="headerlink" href="#id3" title="Permalink to this headline"></a></h2>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<ol class="arabic simple">
+<li><p>蓝牙连接实现, 可以参考 <code class="docutils literal notranslate"><span class="pre">com.jieli.healthaide.tool.bluetooth.BluetoothHelper</span></code></p></li>
+<li><p>健康操作实现, 可以参考 <code class="docutils literal notranslate"><span class="pre">com.jieli.healthaide.tool.watch.WatchManager</span></code></p></li>
+<li><p>OTA功能实现, 可以参考 <code class="docutils literal notranslate"><span class="pre">com.jieli.healthaide.tool.upgrade.OTAManager</span></code></p></li>
+<li><p>测试功能可以参考 <code class="docutils literal notranslate"><span class="pre">test包</span></code> 的单元测试示例</p></li>
+</ol>
+</div>
+<section id="id4">
+<h3>1.3.1 参考示例代码<a class="headerlink" href="#id4" title="Permalink to this headline"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">test包</span></code> 路径:  <code class="docutils literal notranslate"><span class="pre">工程根目录\app\src\test\java\com\jieli\healthaide\</span></code></p>
+<figure class="align-center">
+<img alt="../_images/WatchManager_import_code.png" src="../_images/WatchManager_import_code.png" />
+</figure>
+<div class="line-block">
+<div class="line"><br /></div>
+<div class="line"><br /></div>
+</div>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 45%" />
+<col style="width: 55%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>类名</p></th>
+<th class="head"><p>功能说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>BleUseOtherUuidDemo</p></td>
+<td><p>杰理蓝牙连接库如何使用其他UUID示例</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><br /></div>
+</div>
+</td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>WatchManagerTest</p></td>
+<td><p>杰理健康SDK接入使用、初始化等示例</p></td>
+</tr>
+<tr class="row-odd"><td><p>WatchDemo</p></td>
+<td><p>手表异常处理、表盘操作、资源更新等示例</p></td>
+</tr>
+<tr class="row-even"><td><p>WatchConfigureDemo</p></td>
+<td><p>手表配置示例</p></td>
+</tr>
+<tr class="row-odd"><td><p>BmpConvertDemo</p></td>
+<td><p>图像转换算法示例</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><br /></div>
+</div>
+</td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>FileManagerDemo</p></td>
+<td><p>文件浏览、删除文件、大文件传输、格式化等文件操作示例</p></td>
+</tr>
+<tr class="row-even"><td><p>SmallFileDemo</p></td>
+<td><p>小文件传输示例</p></td>
+</tr>
+<tr class="row-odd"><td><p>HealthFileSyncDemo</p></td>
+<td><p>同步健康记录示例(小文件传输的应用)</p></td>
+</tr>
+<tr class="row-even"><td><p>ContactsDemo</p></td>
+<td><p>同步联系人示例(小文件传输的应用)</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><br /></div>
+</div>
+</td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>HealthDemo</p></td>
+<td><p>读取健康数据示例</p></td>
+</tr>
+<tr class="row-odd"><td><p>DeviceSettingDemo</p></td>
+<td><p>设备设置示例</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><br /></div>
+</div>
+</td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>SportsDemo</p></td>
+<td><p>运动功能示例</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><br /></div>
+</div>
+</td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>WeatherSyncDemo</p></td>
+<td><p>同步天气示例</p></td>
+</tr>
+<tr class="row-even"><td><p>SyncMessageDemo</p></td>
+<td><p>同步信息示例</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><br /></div>
+</div>
+</td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>RecordDemo</p></td>
+<td><p>录音功能示例</p></td>
+</tr>
+<tr class="row-odd"><td><p>BigDataTransferDemo</p></td>
+<td><p>大数据传输示例</p></td>
+</tr>
+<tr class="row-even"><td><p>AICloudServerDemo</p></td>
+<td><p>AI云服务示例</p></td>
+</tr>
+<tr class="row-odd"><td><p>AIDialDemo</p></td>
+<td><p>AI表盘示例</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><br /></div>
+</div>
+</td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>ESimDemo</p></td>
+<td><p>eSim卡功能示例</p></td>
+</tr>
+<tr class="row-even"><td><p>NetworkOTADemo</p></td>
+<td><p>4G模块升级功能示例</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><br /></div>
+</div>
+</td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>AlarmDemo</p></td>
+<td><p>闹钟功能示例</p></td>
+</tr>
+<tr class="row-odd"><td><p>SearchPhoneDemo</p></td>
+<td><p>查找手机/设备示例</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><br /></div>
+</div>
+</td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>CustomCommandDemo</p></td>
+<td><p>自定义命令示例</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../Framework/framework.html" class="btn btn-neutral float-left" title="SDK说明" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../Development/health/import.html" class="btn btn-neutral float-right" title="1 接入流程" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, 珠海市杰理科技股份有限公司.
+      <span class="lastupdated">Last updated on Apr 29, 2025.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

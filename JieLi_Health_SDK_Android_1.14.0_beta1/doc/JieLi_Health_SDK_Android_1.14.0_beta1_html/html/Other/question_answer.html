@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>常见问题答疑 &mdash; 杰理健康开发文档(Android) 1.14.0_beta1 documentation</title>
+      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/graphviz.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/copybutton.css" type="text/css" />
+      <link rel="stylesheet" href="https://doc.zh-jieli.com/Apps/static/css/custom.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+        <script src="../_static/jquery.js"></script>
+        <script src="../_static/underscore.js"></script>
+        <script src="../_static/doctools.js"></script>
+        <script src="../_static/clipboard.min.js"></script>
+        <script src="../_static/copybutton.js"></script>
+        <script src="https://doc.zh-jieli.com/Apps/static/js/custom.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="发布记录" href="publish_record.html" />
+    <link rel="prev" title="测试调试" href="debug.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+            <a href="../index.html" class="icon icon-home"> 杰理健康开发文档(Android)
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">开发框架</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Framework/framework.html">SDK说明</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工程介绍</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Resource/sdk_structure.html">SDK开发包介绍</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发说明</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Development/health/import.html"><span class="sectnum">1</span> 接入流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/health/function_desc.html"><span class="sectnum">2</span> 功能说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/health/interface_desc.html"><span class="sectnum">3</span> 接口说明</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="online.html">线上视频教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="debug.html">测试调试</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">常见问题答疑</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#question-format">1. 提问格式</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">2. 常见问题</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id4">2.1 接入问题</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#question-device-not-connected">2.1.1 设备连接成功，却一直返回”设备未连接”</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#watchmanager">2.1.2 调用WatchManager的接口没有回调</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#question-sdk-init">2.1.3 如何触发杰理健康SDK的初始化流程？</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ble">2.1.4 BLE实现蓝牙发送数据接口需要注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id7">2.2 表盘操作问题</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#watcherror-err-version-not-match">2.2.1 插入表盘，返回错误码: WatchError#ERR_VERSION_NOT_MATCH</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#watcherror-err-fat-too-big">2.2.2 插入表盘， 返回错误码: WatchError#ERR_FAT_TOO_BIG</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#question-2-2-3">2.2.3 插入自定义表盘背景，设备死机</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#question-2-2-4">2.2.4 浏览手表文件列表，回调列表为空或表盘文件信息重复</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#question-2-2-5">2.2.5 插入表盘失败，设备一直卡在 <code class="docutils literal notranslate"><span class="pre">文件传输</span></code> 界面</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#question-2-2-6">2.2.6 如果想显示表盘的名字不一样，怎样实现呢？</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id12">2.3 文件传输问题</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#flash">2.3.1 能否把文件传输到Flash?</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#question-2-3-2">2.3.2 关于文件传输的文件名长度问题解答</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id14">2.4 健康数据/运动数据问题</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id15">2.5 资源更新问题</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#watcherror-err-space-to-update">2.5.1 更新资源，返回错误码: WatchError#ERR_SPACE_TO_UPDATE</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#question-2-5-2">2.5.2 资源更新与固件升级的区别</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#question-2-5-3">2.5.3 资源更新失败，设备一直处于”文件传输”的界面</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id18">2.6 其他问题</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#ctkd">2.6.1 双模同地址支持CTKD(一键连接), 经典蓝牙连接不上的问题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ctkd-hid">2.6.2 双模同地址支持CTKD(一键连接), 是否可以支持HID？</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="publish_record.html">发布记录</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">杰理健康开发文档(Android)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home"></a> &raquo;</li>
+      <li>常见问题答疑</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>常见问题答疑<a class="headerlink" href="#id1" title="Permalink to this headline"></a></h1>
+<p>记录客户比较经常遇到的问题，通过归纳和梳理，进行答疑记录，方便客户快速检索问题解答。</p>
+<blockquote>
+<div><ol class="arabic simple">
+<li><p>客户可以先检索 <code class="docutils literal notranslate"><span class="pre">已有的问题</span></code> 是否符合你遇到的问题；如果有，恭喜你，找到答案了。</p></li>
+<li><p>如果是新的问题，请按照以下步骤进行提问，我们将尽快解答。</p>
+<ul class="simple">
+<li><p>描述问题的情况以及测试环境， 请参考[提问格式](#question_format)</p></li>
+<li><p>提供打印日志，输出方式请参考 <a class="reference internal" href="debug.html#devlopment-debug"><span class="std std-ref">测试调试</span></a></p></li>
+<li><p>最好可以提供现象截图或视频</p></li>
+</ul>
+</li>
+</ol>
+</div></blockquote>
+<section id="question-format">
+<span id="id2"></span><h2>1. 提问格式<a class="headerlink" href="#question-format" title="Permalink to this headline"></a></h2>
+<div class="highlight-tex notranslate"><div class="highlight"><pre><span></span>问题描述: XXXXXX
+测试环境: 固件: AC695N<span class="nb">_</span>watch<span class="nb">_</span>SDK<span class="nb">_</span>Vxxx 或 JL701N<span class="nb">_</span>watch<span class="nb">_</span>SDK<span class="nb">_</span>Vxxx  软件: JieLi<span class="nb">_</span>Health<span class="nb">_</span>SDK<span class="nb">_</span>Android<span class="nb">_</span>Vxxx
+问题标签: SDK接入  表盘操作  文件传输   健康数据/运动数据   资源更新(固件升级)  其他
+复现步骤: 1. xxxx 2. xxxx 3.xxxx
+复现概率: 必现, 1/20, n / m
+公版Demo是否复现: 是，否
+问题出现时间段: yyyy/MM/dd hh:mm - yyyy/MM/dd hh:mm 例如: 2022/05/28 17:00 - 2022/05/28 17:02
+备注: xxxx
+</pre></div>
+</div>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>开发前，请阅读 <a class="reference external" href="https://doc.zh-jieli.com/Apps/Android/health/zh-cn/master/index.html">杰理健康SDK开发文档</a></p>
+</div>
+</section>
+<section id="id3">
+<h2>2. 常见问题<a class="headerlink" href="#id3" title="Permalink to this headline"></a></h2>
+<section id="id4">
+<h3>2.1 接入问题<a class="headerlink" href="#id4" title="Permalink to this headline"></a></h3>
+<section id="question-device-not-connected">
+<span id="id5"></span><h4>2.1.1 设备连接成功，却一直返回”设备未连接”<a class="headerlink" href="#question-device-not-connected" title="Permalink to this headline"></a></h4>
+<div class="highlight-tex notranslate"><div class="highlight"><pre><span></span>问题描述: 自行实现蓝牙代理部分，在使用杰理健康SDK时，明明设备连接成功，却一直返回设备未连接的错误
+测试环境: 固件: AC695N<span class="nb">_</span>watch<span class="nb">_</span>SDK<span class="nb">_</span>Vxxx 或 JL701N<span class="nb">_</span>watch<span class="nb">_</span>SDK<span class="nb">_</span>Vxxx  软件: JieLi<span class="nb">_</span>Health<span class="nb">_</span>SDK<span class="nb">_</span>Android<span class="nb">_</span>Vxxx
+问题标签: SDK接入
+备注: 无
+</pre></div>
+</div>
+<p>解答: 这种情况可以按以下情况排查:</p>
+<ol class="arabic">
+<li><p>传递设备的连接状态错误，需要转换成 <code class="docutils literal notranslate"><span class="pre">库内定义的连接状态</span></code></p>
+<div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="kd">public</span> <span class="kd">class</span> <span class="nc">StateCode</span> <span class="p">{</span>
+
+   <span class="cm">/*---------------------------------------------------------------------</span>
+<span class="cm">    *连接状态</span>
+<span class="cm">    * ---------------------------------------------------------------------*/</span>
+   <span class="kd">public</span> <span class="kd">final</span> <span class="kd">static</span> <span class="kt">int</span> <span class="n">CONNECTION_OK</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="c1">//连接成功</span>
+   <span class="kd">public</span> <span class="kd">final</span> <span class="kd">static</span> <span class="kt">int</span> <span class="n">CONNECTION_FAILED</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span><span class="c1">//连接失败</span>
+   <span class="kd">public</span> <span class="kd">final</span> <span class="kd">static</span> <span class="kt">int</span> <span class="n">CONNECTION_DISCONNECT</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span><span class="c1">//断开连接</span>
+   <span class="kd">public</span> <span class="kd">final</span> <span class="kd">static</span> <span class="kt">int</span> <span class="n">CONNECTION_CONNECTING</span> <span class="o">=</span> <span class="mi">3</span><span class="p">;</span><span class="c1">//连接中</span>
+   <span class="p">...</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</li>
+<li><p>实现 <code class="docutils literal notranslate"><span class="pre">getConnectedDevice</span></code> 方法有问题，返回null。</p></li>
+<li><p>确认是否通过 <strong>设备认证</strong></p></li>
+</ol>
+</section>
+<section id="watchmanager">
+<span id="question-api-not-callback"></span><h4>2.1.2 调用WatchManager的接口没有回调<a class="headerlink" href="#watchmanager" title="Permalink to this headline"></a></h4>
+<div class="highlight-tex notranslate"><div class="highlight"><pre><span></span>问题描述: 设备连接成功后，调用WatchManager的查询列表的接口没有回调
+测试环境: 固件: AC695N<span class="nb">_</span>watch<span class="nb">_</span>SDK<span class="nb">_</span>Vxxx 或 JL701N<span class="nb">_</span>watch<span class="nb">_</span>SDK<span class="nb">_</span>Vxxx  软件: JieLi<span class="nb">_</span>Health<span class="nb">_</span>SDK<span class="nb">_</span>Android<span class="nb">_</span>Vxxx
+问题标签: SDK接入
+备注: 无
+</pre></div>
+</div>
+<div class="line-block">
+<div class="line">解答: 这种情况，可以按照以下情况排查:</div>
+<div class="line">1. WatchManager的实现有问题，导致设备连接成功，库内还没开始初始化。具体参考 <a class="reference internal" href="#question-device-not-connected"><span class="std std-ref">2.1.1 设备连接成功，却一直返回”设备未连接”</span></a></div>
+<div class="line">2. 没有等到杰理健康库的初始化完成，就开始调用接口</div>
+</div>
+<blockquote>
+<div><div class="highlight-java notranslate"><div class="highlight"><pre><span></span> <span class="n">isSystemInit</span> <span class="o">=</span> <span class="kc">false</span><span class="p">;</span>
+<span class="c1">//初始化手表功能对象</span>
+<span class="n">demo</span> <span class="o">=</span> <span class="k">new</span> <span class="n">WatchManagerDemo</span><span class="p">();</span>
+<span class="c1">//          demo.isWatchSystemOk(); //判断手表管理对象是否初始化</span>
+<span class="c1">//注册事件监听器</span>
+<span class="n">demo</span><span class="p">.</span><span class="na">registerOnWatchCallback</span><span class="p">(</span><span class="k">new</span> <span class="n">OnWatchCallback</span><span class="p">()</span> <span class="p">{</span>
+   <span class="nd">@Override</span>
+   <span class="kd">public</span> <span class="kt">void</span> <span class="nf">onWatchSystemInit</span><span class="p">(</span><span class="kt">int</span> <span class="n">code</span><span class="p">)</span> <span class="p">{</span>
+      <span class="kd">super</span><span class="p">.</span><span class="na">onWatchSystemInit</span><span class="p">(</span><span class="n">code</span><span class="p">);</span> <span class="c1">//TODO: 系统初始化结果回调</span>
+      <span class="n">isSystemInit</span> <span class="o">=</span> <span class="n">code</span> <span class="o">==</span> <span class="mi">0</span><span class="p">;</span>
+      <span class="k">if</span> <span class="p">(</span><span class="n">isSystemInit</span><span class="p">)</span> <span class="p">{</span><span class="c1">//系统初始化成功</span>
+          <span class="c1">//TODO: 可以操作其他操作，参考testWatchOp</span>
+      <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="c1">//系统初始化失败</span>
+
+      <span class="p">}</span>
+   <span class="p">}</span>
+<span class="p">});</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>用户需要等待杰理健康SDK返回初始化结果，才能操作其接口。</p>
+</div>
+</div></blockquote>
+</section>
+<section id="question-sdk-init">
+<span id="id6"></span><h4>2.1.3 如何触发杰理健康SDK的初始化流程？<a class="headerlink" href="#question-sdk-init" title="Permalink to this headline"></a></h4>
+<div class="highlight-tex notranslate"><div class="highlight"><pre><span></span>问题描述: 杰理健康SDK需要等待初始化结果才能操作接口，如何触发杰理健康SDK的初始化流程呢？
+测试环境: 固件: AC695N<span class="nb">_</span>watch<span class="nb">_</span>SDK<span class="nb">_</span>Vxxx 或 JL701N<span class="nb">_</span>watch<span class="nb">_</span>SDK<span class="nb">_</span>Vxxx  软件: JieLi<span class="nb">_</span>Health<span class="nb">_</span>SDK<span class="nb">_</span>Android<span class="nb">_</span>Vxxx
+问题标签: SDK接入
+备注: 无
+</pre></div>
+</div>
+<p>解答：杰理健康SDK是根据用户传输的设备状态进行处理，当用户传输 <code class="docutils literal notranslate"><span class="pre">设备已连接</span></code> 的状态时，触发杰理健康SDK的初始化流程。</p>
+<p>SDK需要用户保证传入设备状态的准确性</p>
+<ol class="arabic simple">
+<li><p>不能重复传入相同的设备状态</p></li>
+<li><p>注意设备状态的一致性，连接 -&gt; 断开。
+* 比如：设备断开，需要传输设备已断开的状态。因为SDK缺少断开状态，会少处理设备断开的情况，导致下一次设备连接的异常。
+* 设备已连接的状态，可以在用户处理完设备连接的流程后再回调。比如：如果设备需要设备认证，需要连接成功后先通过设备认证流程，再回调设备已连接的状态</p></li>
+<li><p>设备状态值转换，需要按照 <code class="docutils literal notranslate"><span class="pre">库内定义的连接状态</span></code> 进行传递</p></li>
+</ol>
+<p>具体初始化流程，参考 <a class="reference internal" href="../Development/health/import.html#sdk-init-flow"><span class="std std-ref">1.3.4   SDK初始化流程</span></a></p>
+</section>
+<section id="ble">
+<span id="question-ble-send-data"></span><h4>2.1.4 BLE实现蓝牙发送数据接口需要注意事项<a class="headerlink" href="#ble" title="Permalink to this headline"></a></h4>
+<div class="highlight-tex notranslate"><div class="highlight"><pre><span></span>问题描述：BLE方式实现蓝牙发送数据接口需要注意事项
+测试环境: 固件: AC695N<span class="nb">_</span>watch<span class="nb">_</span>SDK<span class="nb">_</span>Vxxx 或 JL701N<span class="nb">_</span>watch<span class="nb">_</span>SDK<span class="nb">_</span>Vxxx  软件: JieLi<span class="nb">_</span>Health<span class="nb">_</span>SDK<span class="nb">_</span>Android<span class="nb">_</span>Vxxx
+问题标签: SDK接入
+备注: 无
+</pre></div>
+</div>
+<p>解答：杰理健康SDK的蓝牙处理采用代理方式，把蓝牙部分功能交由外部实现，用户需要实现蓝牙代理部分完成杰理健康SDK的构建。</p>
+<p>具体参考 <a class="reference internal" href="../Framework/framework.html#sdk-framework"><span class="std std-ref">1. SDK框架</span></a></p>
+<p>发送数据接口，如果是 <strong>BLE实现</strong> ，需要注意 <code class="docutils literal notranslate"><span class="pre">MTU分包</span></code> 和 <code class="docutils literal notranslate"><span class="pre">队列式发数</span></code></p>
+<ul>
+<li><div class="line-block">
+<div class="line">BLE的MTU分包处理: BLE 连接会协商MTU值, 超出MTU的值, 会被系统抛弃。</div>
+<div class="line">为了避免数据丢失, 请按照MTU大小发送, 若发送数据长度超过MTU, 则需要进行MTU分包发送处理</div>
+</div>
+</li>
+<li><div class="line-block">
+<div class="line">BLE发送-队列式发数: BLE并发式发送容易导致手机系统BLE底层协议栈卡住。</div>
+<div class="line">建议发送数据后根据 <code class="docutils literal notranslate"><span class="pre">BluetoothGattCallback#onCharacteristicWrite</span></code> 回调的状态，进行 <strong>队列式发数</strong> 处理</div>
+</div>
+</li>
+</ul>
+</section>
+</section>
+<section id="id7">
+<h3>2.2 表盘操作问题<a class="headerlink" href="#id7" title="Permalink to this headline"></a></h3>
+<section id="watcherror-err-version-not-match">
+<span id="question-2-2-1"></span><h4>2.2.1 插入表盘，返回错误码: WatchError#ERR_VERSION_NOT_MATCH<a class="headerlink" href="#watcherror-err-version-not-match" title="Permalink to this headline"></a></h4>
+<div class="highlight-tex notranslate"><div class="highlight"><pre><span></span>问题描述：插入表盘watch6时，返回错误码:WatchError#ERR<span class="nb">_</span>VERSION<span class="nb">_</span>NOT<span class="nb">_</span>MATCH，一直不成功
+测试环境: 固件: AC695N<span class="nb">_</span>watch<span class="nb">_</span>SDK<span class="nb">_</span>Vxxx 或 JL701N<span class="nb">_</span>watch<span class="nb">_</span>SDK<span class="nb">_</span>Vxxx  软件: JieLi<span class="nb">_</span>Health<span class="nb">_</span>SDK<span class="nb">_</span>Android<span class="nb">_</span>Vxxx
+问题标签: 表盘操作
+备注: 无
+</pre></div>
+</div>
+<p>解答: 错误码: WatchError#ERR_VERSION_NOT_MATCH，表示表盘版本不匹配。</p>
+<p>这种情况可以按照以下步骤排查问题:</p>
+<ol class="arabic">
+<li><p>表盘文件重命名了，概率最大</p>
+<ul>
+<li><p>在打印日志，搜索”PackResFormat”的关键词，可以看到解压文件的情况</p>
+<figure class="align-center">
+<a class="reference internal image-reference" href="../_images/watch_op_error_34.png"><img alt="../_images/watch_op_error_34.png" src="../_images/watch_op_error_34.png" style="width: 1729.0px; height: 315.0px;" /></a>
+</figure>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">目前版本，表盘文件不支持重命名，也不支持其他修改</span></code></p></li>
+</ul>
+</li>
+<li><p>表盘文件没有打包watchxxx.json文件 或者 watchxxx.json内容错误，概率次之</p>
+<ul>
+<li><p>watchxxx.json的格式如下:</p>
+<figure class="align-center">
+<a class="reference internal image-reference" href="../_images/watch_json_format.png"><img alt="../_images/watch_json_format.png" src="../_images/watch_json_format.png" style="width: 994.0px; height: 99.0px;" /></a>
+</figure>
+</li>
+<li><p>json内容可以拓展，但是上述字段必须保留，位置不能改变</p></li>
+</ul>
+</li>
+<li><p>设备程序不支持表盘版本，概率最小</p>
+<ul>
+<li><p>可以查询打印日志，确定设备的手表系统信息</p>
+<figure class="align-center">
+<a class="reference internal image-reference" href="../_images/watch_sys_info.png"><img alt="../_images/watch_sys_info.png" src="../_images/watch_sys_info.png" style="width: 1771.0px; height: 79.0px;" /></a>
+</figure>
+</li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="watcherror-err-fat-too-big">
+<span id="question-2-2-2"></span><h4>2.2.2 插入表盘， 返回错误码: WatchError#ERR_FAT_TOO_BIG<a class="headerlink" href="#watcherror-err-fat-too-big" title="Permalink to this headline"></a></h4>
+<div class="highlight-tex notranslate"><div class="highlight"><pre><span></span>问题描述：插入表盘，返回错误码: WatchError#ERR<span class="nb">_</span>FAT<span class="nb">_</span>TOO<span class="nb">_</span>BIG， File size exceeds free space
+测试环境: 固件: AC695N<span class="nb">_</span>watch<span class="nb">_</span>SDK<span class="nb">_</span>Vxxx 或 JL701N<span class="nb">_</span>watch<span class="nb">_</span>SDK<span class="nb">_</span>Vxxx  软件: JieLi<span class="nb">_</span>Health<span class="nb">_</span>SDK<span class="nb">_</span>Android<span class="nb">_</span>Vxxx
+问题标签: 表盘操作
+备注: 无
+</pre></div>
+</div>
+<div class="line-block">
+<div class="line">解答：错误码WatchError#ERR_FAT_TOO_BIG， 表示文件太大，手表剩余空间不足。</div>
+<div class="line"><br /></div>
+<div class="line">这种情况可以按以下排查:</div>
+</div>
+<ol class="arabic simple">
+<li><p>插入的表盘文件不对</p></li>
+<li><p>手表的内置Flash不足</p></li>
+</ol>
+</section>
+<section id="question-2-2-3">
+<span id="id8"></span><h4>2.2.3 插入自定义表盘背景，设备死机<a class="headerlink" href="#question-2-2-3" title="Permalink to this headline"></a></h4>
+<div class="highlight-tex notranslate"><div class="highlight"><pre><span></span>问题描述：插入自定义表盘背景后，设备死机了。
+测试环境: 固件: JL701N<span class="nb">_</span>watch<span class="nb">_</span>SDK<span class="nb">_</span>Vxxx  软件: JieLi<span class="nb">_</span>Health<span class="nb">_</span>SDK<span class="nb">_</span>Android<span class="nb">_</span>Vxxx
+问题标签: 表盘操作
+备注: 无
+</pre></div>
+</div>
+<p>解答：这种情况大概率是自定义表盘背景有问题，请按以下排查</p>
+<ol class="arabic">
+<li><p>是否用对了转换方法</p>
+<ul class="simple">
+<li><p>图像转换的示例，参考 <a class="reference internal" href="../Development/health/function_desc.html#convert-bgm"><span class="std std-ref">2.3.14   图像转换</span></a></p></li>
+</ul>
+</li>
+<li><p>是否原图的尺寸超过设备屏幕限制</p>
+<ul>
+<li><p>确认设备屏幕的宽高</p>
+<figure class="align-left">
+<a class="reference internal image-reference" href="../_images/check_watch_screen_info.png"><img alt="../_images/check_watch_screen_info.png" src="../_images/check_watch_screen_info.png" style="width: 1654.0px; height: 60.0px;" /></a>
+</figure>
+</li>
+<li><p>获取缓存的手表系统信息</p>
+<div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="kd">final</span> <span class="n">WatchManager</span> <span class="n">watchManager</span> <span class="o">=</span> <span class="n">WatchManager</span><span class="p">.</span><span class="na">getInstance</span><span class="p">();</span>
+<span class="c1">//获取缓存的手表系统信息</span>
+<span class="n">ExternalFlashMsgResponse</span> <span class="n">watchSysInfo</span> <span class="o">=</span> <span class="n">watchManager</span><span class="p">.</span><span class="na">getExtFlashMsg</span><span class="p">(</span><span class="n">watchManager</span><span class="p">.</span><span class="na">getConnectedDevice</span><span class="p">());</span>
+<span class="k">if</span><span class="p">(</span><span class="kc">null</span> <span class="o">==</span> <span class="n">watchSysInfo</span><span class="p">)</span> <span class="k">return</span><span class="p">;</span>
+<span class="kt">int</span> <span class="n">screenWidth</span> <span class="o">=</span> <span class="n">watchSysInfo</span><span class="p">.</span><span class="na">getScreenWidth</span><span class="p">();</span>    <span class="c1">//手表屏幕的宽度</span>
+<span class="kt">int</span> <span class="n">screenHeight</span> <span class="o">=</span> <span class="n">watchSysInfo</span><span class="p">.</span><span class="na">getScreenHeight</span><span class="p">();</span>  <span class="c1">//手表屏幕的高度</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p>是否选择 <code class="docutils literal notranslate"><span class="pre">跳过文件检验</span></code></p>
+<div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="c1">//WatchManager是WatchOpImpl的子类，须在1.3配置好sdk</span>
+<span class="kd">final</span> <span class="n">WatchManager</span> <span class="n">watchManager</span> <span class="o">=</span> <span class="n">WatchManager</span><span class="p">.</span><span class="na">getInstance</span><span class="p">();</span>
+<span class="c1">//执行插入自定义表盘背景文件操作并等待结果回调</span>
+<span class="c1">//是否跳过文件校验选项 -- 必须为true</span>
+<span class="n">watchManager</span><span class="p">.</span><span class="na">createWatchFile</span><span class="p">(</span><span class="n">bgFilePath</span><span class="p">,</span> <span class="kc">true</span><span class="p">,</span> <span class="n">listener</span><span class="p">);</span>
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+<section id="question-2-2-4">
+<span id="id9"></span><h4>2.2.4 浏览手表文件列表，回调列表为空或表盘文件信息重复<a class="headerlink" href="#question-2-2-4" title="Permalink to this headline"></a></h4>
+<div class="highlight-tex notranslate"><div class="highlight"><pre><span></span>问题描述：SDK初始化成功后，执行浏览手表文件列表接口，偶尔回调文件列表为空或表盘文件信息重复
+测试环境: 固件: JL701N<span class="nb">_</span>watch<span class="nb">_</span>SDK<span class="nb">_</span>Vxxx  软件: JieLi<span class="nb">_</span>Health<span class="nb">_</span>SDK<span class="nb">_</span>Android<span class="nb">_</span>Vxxx
+问题标签: 表盘操作
+备注: SPP通讯方式
+</pre></div>
+</div>
+<div class="line-block">
+<div class="line">解答：这种情况可能与SPP收数实现有关，SPP发送数据量大，可能存在同时发数，数据粘包等情况。</div>
+<div class="line">建议用户实现接收数据传递时进行 <strong>队列化</strong> 的处理。保证收到数据的顺序是正确的。</div>
+<div class="line">因为错误的数据乱序，可能导致某些流程出现问题，出现上述情况。</div>
+</div>
+</section>
+<section id="question-2-2-5">
+<span id="id10"></span><h4>2.2.5 插入表盘失败，设备一直卡在 <code class="docutils literal notranslate"><span class="pre">文件传输</span></code> 界面<a class="headerlink" href="#question-2-2-5" title="Permalink to this headline"></a></h4>
+<div class="highlight-tex notranslate"><div class="highlight"><pre><span></span>问题描述：插入表盘失败，设备一直卡在&quot;文件传输&quot;界面
+测试环境: 固件: AC695N<span class="nb">_</span>watch<span class="nb">_</span>SDK<span class="nb">_</span>Vxxx  软件: JieLi<span class="nb">_</span>Health<span class="nb">_</span>SDK<span class="nb">_</span>Android<span class="nb">_</span>Vxxx
+问题标签: 表盘操作
+备注: 无
+</pre></div>
+</div>
+<div class="line-block">
+<div class="line">解答： 这个是因为AC695N_watch_SDK的实现方式，必须保证插入文件的完整性。所以插入表盘失败，设备的系统处于异常状态，所以设备一直卡在“文件传输中”界面。</div>
+<div class="line"><br /></div>
+<div class="line">解决方案:</div>
+</div>
+<ol class="arabic">
+<li><p>客户需要通过APP连接设备，并进行恢复系统操作。恢复系统成功后，设备重启，就能正常使用了。 参考 <a class="reference internal" href="../Development/health/function_desc.html#restore-watch-system"><span class="std std-ref">2.3.10   系统恢复</span></a></p></li>
+<li><p>客户可以通过线刷的方式烧写设备固件。注意，线刷的方式需要添加参数, <code class="docutils literal notranslate"><span class="pre">-format</span> <span class="pre">all</span></code> 或者 <code class="docutils literal notranslate"><span class="pre">-format</span> <span class="pre">vm</span></code> 。</p>
+<img alt="../_images/firmware_format_all.png" src="../_images/firmware_format_all.png" />
+</li>
+</ol>
+</section>
+<section id="question-2-2-6">
+<span id="id11"></span><h4>2.2.6 如果想显示表盘的名字不一样，怎样实现呢？<a class="headerlink" href="#question-2-2-6" title="Permalink to this headline"></a></h4>
+<div class="highlight-tex notranslate"><div class="highlight"><pre><span></span>问题描述：如果想显示表盘的名字不一样，怎样实现呢？
+测试环境: 固件: AC695N<span class="nb">_</span>watch<span class="nb">_</span>SDK<span class="nb">_</span>Vxxx 或 JL701N<span class="nb">_</span>watch<span class="nb">_</span>SDK<span class="nb">_</span>Vxxx  软件: JieLi<span class="nb">_</span>Health<span class="nb">_</span>SDK<span class="nb">_</span>Android<span class="nb">_</span>Vxxx
+问题标签: 表盘操作
+备注: 无
+</pre></div>
+</div>
+<p>解答：
+提供两种思路:</p>
+<ol class="arabic simple">
+<li><p>本地拓展:  可以通过表盘的json文件进行拓展，增加对应的字段标识表盘信息，从而增加表盘昵称。</p></li>
+<li><p>服务器拓展: 可以通过 <code class="docutils literal notranslate"><span class="pre">prj_uuid</span></code> 字段的uuid，在服务器上查询表盘信息，从而获取表盘昵称。</p></li>
+</ol>
+</section>
+</section>
+<section id="id12">
+<h3>2.3 文件传输问题<a class="headerlink" href="#id12" title="Permalink to this headline"></a></h3>
+<section id="flash">
+<span id="question-2-3-1"></span><h4>2.3.1 能否把文件传输到Flash?<a class="headerlink" href="#flash" title="Permalink to this headline"></a></h4>
+<div class="highlight-tex notranslate"><div class="highlight"><pre><span></span>问题描述：能否把文件传输到Flash?
+测试环境: 固件: AC695N<span class="nb">_</span>watch<span class="nb">_</span>SDK<span class="nb">_</span>Vxxx 或 JL701N<span class="nb">_</span>watch<span class="nb">_</span>SDK<span class="nb">_</span>Vxxx  软件: JieLi<span class="nb">_</span>Health<span class="nb">_</span>SDK<span class="nb">_</span>Android<span class="nb">_</span>Vxxx
+问题标签: 文件传输
+备注: 无
+</pre></div>
+</div>
+<p>解答:  可以，但是需要固件支持</p>
+<ol class="arabic">
+<li><p>传输文件到Flash， 文件名必须是短文件名(8+3结构)。比如：watch001。参考 <a class="reference internal" href="../Development/health/function_desc.html#transfer-file"><span class="std std-ref">2.1.3.1   文件下载(APP -&gt; 设备)</span></a></p></li>
+<li><p>传输文件到Flash2或者Flash3等存储器，固件分区Flash， 专门存放资源文件的</p></li>
+<li><p>选择设备句柄必须是Flash类型的。 参考 <a class="reference internal" href="../Development/health/function_desc.html#transfer-task-param"><span class="std std-ref">2.1.3.1.1   TransferTask.Param</span></a></p>
+<div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="n">WatchManager</span> <span class="n">watchManager</span> <span class="o">=</span> <span class="n">WatchManager</span><span class="p">.</span><span class="na">getInstance</span><span class="p">();</span>
+<span class="n">TransferTask</span><span class="p">.</span><span class="na">Param</span> <span class="n">param</span> <span class="o">=</span> <span class="k">new</span> <span class="n">TransferTask</span><span class="p">.</span><span class="na">Param</span><span class="p">();</span>
+<span class="n">param</span><span class="p">.</span><span class="na">devHandler</span> <span class="o">=</span> <span class="n">getOnlineFlash</span><span class="p">().</span><span class="na">getDevHandler</span><span class="p">();</span>    <span class="c1">//设置设备句柄 -- Flash句柄</span>
+<span class="n">param</span><span class="p">.</span><span class="na">useFlash</span> <span class="o">=</span> <span class="kc">true</span><span class="p">;</span>                                  <span class="c1">//设置使用Flash</span>
+<span class="n">mTask</span> <span class="o">=</span> <span class="k">new</span> <span class="n">TransferTask</span><span class="p">(</span><span class="n">watchManager</span><span class="p">,</span> <span class="n">filePath</span><span class="p">,</span> <span class="n">param</span><span class="p">);</span>
+<span class="n">mTask</span><span class="p">.</span><span class="na">setListener</span><span class="p">(</span><span class="k">this</span><span class="p">);</span>
+<span class="n">mTask</span><span class="p">.</span><span class="na">start</span><span class="p">();</span>
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+<section id="question-2-3-2">
+<span id="id13"></span><h4>2.3.2 关于文件传输的文件名长度问题解答<a class="headerlink" href="#question-2-3-2" title="Permalink to this headline"></a></h4>
+<div class="highlight-tex notranslate"><div class="highlight"><pre><span></span>问题描述：关于文件传输的文件名长度问题解答
+测试环境: 固件: AC695N<span class="nb">_</span>watch<span class="nb">_</span>SDK<span class="nb">_</span>Vxxx 或 JL701N<span class="nb">_</span>watch<span class="nb">_</span>SDK<span class="nb">_</span>Vxxx  软件: JieLi<span class="nb">_</span>Health<span class="nb">_</span>SDK<span class="nb">_</span>Android<span class="nb">_</span>Vxxx
+问题标签: 文件传输
+备注: 无
+</pre></div>
+</div>
+<p>解答：文件传输的文件名长度于传递介质有关。</p>
+<ul class="simple">
+<li><p>SD卡，U盘等: 支持长、短文件名</p></li>
+<li><p>内置Flash, 外挂Flash等: 支持短文件名</p></li>
+</ul>
+</section>
+</section>
+<section id="id14">
+<h3>2.4 健康数据/运动数据问题<a class="headerlink" href="#id14" title="Permalink to this headline"></a></h3>
+</section>
+<section id="id15">
+<h3>2.5 资源更新问题<a class="headerlink" href="#id15" title="Permalink to this headline"></a></h3>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>OTA问题，请移步 <a class="reference external" href="https://doc.zh-jieli.com/Apps/Android/ota/zh-cn/master/other/qa.html">杰理OTA外接库开发文档(Android)</a></p>
+</div>
+<section id="watcherror-err-space-to-update">
+<span id="question-2-5-1"></span><h4>2.5.1 更新资源，返回错误码: WatchError#ERR_SPACE_TO_UPDATE<a class="headerlink" href="#watcherror-err-space-to-update" title="Permalink to this headline"></a></h4>
+<div class="highlight-tex notranslate"><div class="highlight"><pre><span></span>问题描述：更新手表资源失败，返回错误码: WatchError#ERR<span class="nb">_</span>SPACE<span class="nb">_</span>TO<span class="nb">_</span>UPDATE, Insufficient space for upgrade resources
+测试环境: 固件: AC695N<span class="nb">_</span>watch<span class="nb">_</span>SDK<span class="nb">_</span>Vxxx 或 JL701N<span class="nb">_</span>watch<span class="nb">_</span>SDK<span class="nb">_</span>Vxxx  软件: JieLi<span class="nb">_</span>Health<span class="nb">_</span>SDK<span class="nb">_</span>Android<span class="nb">_</span>Vxxx
+问题标签: 资源更新
+备注: 无
+</pre></div>
+</div>
+<div class="line-block">
+<div class="line">解答:  错误码: WatchError#ERR_SPACE_TO_UPDATE，表示剩余空间不足以完成资源更新。</div>
+<div class="line">开始更新资源时，会有一个检测剩余空间的流程，主要是判断手表剩余空间是否足够完成资源更新。</div>
+<div class="line">如果剩余空间不足，则会返回错误码(WatchError#ERR_SPACE_TO_UPDATE)。</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>资源空间判断逻辑:</strong></div>
+<div class="line">判断资源是否存在，主要是根据资源的名字进行判断。</div>
+<div class="line">判断资源是否需要更新，主要是对资源内容进行校验。</div>
+</div>
+<ol class="arabic simple">
+<li><p>资源存在，而与需要更新的资源内容相同，不处理。</p></li>
+<li><p>资源存在，但与需要更新的资源内容不相同，替换处理</p></li>
+<li><p>资源不存在，插入需要更新的资源</p></li>
+</ol>
+</section>
+<section id="question-2-5-2">
+<span id="id16"></span><h4>2.5.2 资源更新与固件升级的区别<a class="headerlink" href="#question-2-5-2" title="Permalink to this headline"></a></h4>
+<div class="highlight-tex notranslate"><div class="highlight"><pre><span></span>问题描述：资源更新与固件升级的区别
+测试环境: 固件: AC695N<span class="nb">_</span>watch<span class="nb">_</span>SDK<span class="nb">_</span>Vxxx 或 JL701N<span class="nb">_</span>watch<span class="nb">_</span>SDK<span class="nb">_</span>Vxxx  软件: JieLi<span class="nb">_</span>Health<span class="nb">_</span>SDK<span class="nb">_</span>Android<span class="nb">_</span>Vxxx
+问题标签: 资源更新
+备注: 无
+</pre></div>
+</div>
+<div class="line-block">
+<div class="line">解答：资源更新，是替换或更新手表系统的资源文件，主要是通过文件传输等方式实现设备资源的更新。升级文件是upgrade.zip， 以.zip结尾的压缩包。</div>
+<div class="line">固件升级，主要是升级固件程序，是代码的更新。升级文件是update.ufw， 以.ufw结尾的文件。</div>
+</div>
+<ol class="arabic">
+<li><p>upgrade.zip的结构</p>
+<div class="line-block">
+<div class="line">├  res.ori           — 文件夹，主要存放资源更新的内容</div>
+<div class="line">└  update.ufw        — 固件升级的文件</div>
+</div>
+</li>
+<li><p>资源更新的策略:</p>
+<ul class="simple">
+<li><p>res.ori 和 update.ufw都存在 ： 更新资源  –&gt; 固件升级</p></li>
+<li><p>res.ori 存在, update.ufw不存在 : 更新资源</p></li>
+<li><p>res.ori 不存在，update.ufw存在：固件升级</p></li>
+</ul>
+</li>
+</ol>
+<p>更新资源, 参考 <a class="reference internal" href="../Development/health/function_desc.html#update-resource"><span class="std std-ref">2.3.9   资源更新</span></a></p>
+</section>
+<section id="question-2-5-3">
+<span id="id17"></span><h4>2.5.3 资源更新失败，设备一直处于”文件传输”的界面<a class="headerlink" href="#question-2-5-3" title="Permalink to this headline"></a></h4>
+<div class="highlight-tex notranslate"><div class="highlight"><pre><span></span>问题描述：资源更新失败，设备一直处于&quot;文件传输&quot;的界面
+测试环境: 固件: AC695N<span class="nb">_</span>watch<span class="nb">_</span>SDK<span class="nb">_</span>Vxxx 或 JL701N<span class="nb">_</span>watch<span class="nb">_</span>SDK<span class="nb">_</span>Vxxx  软件: JieLi<span class="nb">_</span>Health<span class="nb">_</span>SDK<span class="nb">_</span>Android<span class="nb">_</span>Vxxx
+问题标签: 资源更新
+备注: 设备情况如下图
+</pre></div>
+</div>
+<figure class="align-center">
+<a class="reference internal image-reference" href="../_images/update_resource_failed.jpg"><img alt="../_images/update_resource_failed.jpg" src="../_images/update_resource_failed.jpg" style="width: 460.79999999999995px; height: 614.16px;" /></a>
+</figure>
+<div class="line-block">
+<div class="line">解答：这个情况是因为开始资源更新后，已经开始替换部分资源了，中途异常，导致资源更新失败。</div>
+<div class="line">设备重启也会因为部分资源损坏或者更新，导致手表系统跑不起来，所以一直卡在“文件传输”界面。</div>
+<div class="line"><br /></div>
+<div class="line">解决方案:</div>
+</div>
+<ol class="arabic">
+<li><p>客户需要通过APP连接设备，并继续完成资源更新流程。资源更新完成后，设备重启后就可以正常使用了</p></li>
+<li><p>客户可以通过线刷的方式烧写设备固件。注意，线刷的方式需要添加参数, <code class="docutils literal notranslate"><span class="pre">-format</span> <span class="pre">all</span></code> 或者 <code class="docutils literal notranslate"><span class="pre">-format</span> <span class="pre">vm</span></code> 。</p>
+<img alt="../_images/firmware_format_all.png" src="../_images/firmware_format_all.png" />
+</li>
+</ol>
+</section>
+</section>
+<section id="id18">
+<h3>2.6 其他问题<a class="headerlink" href="#id18" title="Permalink to this headline"></a></h3>
+<section id="ctkd">
+<span id="question-2-6-1"></span><h4>2.6.1 双模同地址支持CTKD(一键连接), 经典蓝牙连接不上的问题<a class="headerlink" href="#ctkd" title="Permalink to this headline"></a></h4>
+<div class="highlight-tex notranslate"><div class="highlight"><pre><span></span>问题描述：双模同地址支持CTKD(一键连接)的设备，如果先配对经典蓝牙，再去连接BLE，连接正常；但是先连接BLE后连接经典蓝牙，经典蓝牙连接不上
+测试环境: 固件: JL701N<span class="nb">_</span>watch<span class="nb">_</span>SDK<span class="nb">_</span>Vxxx  软件: JieLi<span class="nb">_</span>Health<span class="nb">_</span>SDK<span class="nb">_</span>Android<span class="nb">_</span>Vxxx
+问题标签: 其他问题
+备注: 无
+</pre></div>
+</div>
+<div class="line-block">
+<div class="line">解答：这个情况是因为设备是BLE地址与经典蓝牙地址相同的双模设备(以下简称”双模设备”)，Android手机走的配对方式不同导致的。</div>
+<div class="line">双模设备连接流程，先配对，再连接BLE，连接正常，是因为配对方式优先走了经典蓝牙配对。</div>
+<div class="line"><br /></div>
+<div class="line">解决方案:</div>
+</div>
+<ol class="arabic">
+<li><p>如果客户使用杰理蓝牙连接库实现蓝牙处理部分功能，替换 <code class="docutils literal notranslate"><span class="pre">jl_bluetooth_connect_V1.0.8+</span></code> 的库开发即可</p></li>
+<li><p>如果客户是自行实现蓝牙处理部分功能，需要指定双模设备的配对方式。参考代码如下</p>
+<img alt="../_images/bond_way_1.jpg" src="../_images/bond_way_1.jpg" />
+<img alt="../_images/bond_way_2.jpg" src="../_images/bond_way_2.jpg" />
+</li>
+</ol>
+</section>
+<section id="ctkd-hid">
+<span id="question-2-6-2"></span><h4>2.6.2 双模同地址支持CTKD(一键连接), 是否可以支持HID？<a class="headerlink" href="#ctkd-hid" title="Permalink to this headline"></a></h4>
+<div class="highlight-tex notranslate"><div class="highlight"><pre><span></span>问题描述：双模同地址支持CTKD(一键连接), 是否可以支持HID
+测试环境: 固件: AC6971N<span class="nb">_</span>watch<span class="nb">_</span>SDK<span class="nb">_</span>Vxxx  软件: JL<span class="nb">_</span>Health<span class="nb">_</span>SDK<span class="nb">_</span>Vxxx
+问题标签: 其他问题
+备注: 无
+</pre></div>
+</div>
+<div class="line-block">
+<div class="line">解答：可以支持的。但是部分安卓手机会出现不能连接经典蓝牙的情况。</div>
+<div class="line">因为大部分安卓手机虽然支持CTKD，但是没有完全支持，不能通过BLE的加密Link Key直接生成EDR的Auth Key，导致经典蓝牙连接不上。</div>
+<div class="line">具体可以参考 <code class="docutils literal notranslate"><span class="pre">2.6.1</span></code> 。</div>
+<div class="line"><strong>注意:</strong> 如果按照 <code class="docutils literal notranslate"><span class="pre">2.6.1</span></code> 的修改方法，则会导致HID不会被连接。</div>
+<div class="line">虽然谷歌官方没有说明，但是其他渠道和测试都可以知道，Android 11+的手机是支持CTKD。(三星手机是低版本也支持)</div>
+<div class="line">至于是否有兼容性问题，需要大量测试来验证。</div>
+<div class="line"><br /></div>
+<div class="line">资料参考:  <a class="reference external" href="https://www.jianshu.com/p/f8f3ce390b13">交叉传输密钥派生-CTKD</a></div>
+</div>
+</section>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="debug.html" class="btn btn-neutral float-left" title="测试调试" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="publish_record.html" class="btn btn-neutral float-right" title="发布记录" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, 珠海市杰理科技股份有限公司.
+      <span class="lastupdated">Last updated on Apr 29, 2025.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

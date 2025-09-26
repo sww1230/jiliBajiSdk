@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>测试调试 &mdash; 杰理健康开发文档(Android) 1.14.0_beta1 documentation</title>
+      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/graphviz.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/copybutton.css" type="text/css" />
+      <link rel="stylesheet" href="https://doc.zh-jieli.com/Apps/static/css/custom.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+        <script src="../_static/jquery.js"></script>
+        <script src="../_static/underscore.js"></script>
+        <script src="../_static/doctools.js"></script>
+        <script src="../_static/clipboard.min.js"></script>
+        <script src="../_static/copybutton.js"></script>
+        <script src="https://doc.zh-jieli.com/Apps/static/js/custom.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="常见问题答疑" href="question_answer.html" />
+    <link rel="prev" title="线上视频教程" href="online.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+            <a href="../index.html" class="icon icon-home"> 杰理健康开发文档(Android)
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">开发框架</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Framework/framework.html">SDK说明</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工程介绍</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Resource/sdk_structure.html">SDK开发包介绍</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发说明</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Development/health/import.html"><span class="sectnum">1</span> 接入流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/health/function_desc.html"><span class="sectnum">2</span> 功能说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/health/interface_desc.html"><span class="sectnum">3</span> 接口说明</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="online.html">线上视频教程</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">测试调试</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">1. 打印文件输出</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">2. 打印文件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">3. 异常处理步骤</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="question_answer.html">常见问题答疑</a></li>
+<li class="toctree-l1"><a class="reference internal" href="publish_record.html">发布记录</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">杰理健康开发文档(Android)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home"></a> &raquo;</li>
+      <li>测试调试</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="devlopment-debug">
+<span id="id1"></span><h1>测试调试<a class="headerlink" href="#devlopment-debug" title="Permalink to this headline"></a></h1>
+<section id="id2">
+<h2>1. 打印文件输出<a class="headerlink" href="#id2" title="Permalink to this headline"></a></h2>
+<div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="n">JL_Log</span><span class="p">.</span><span class="na">setTagPrefix</span><span class="p">(</span><span class="s">&quot;health&quot;</span><span class="p">);</span> <span class="c1">//设置log的标识</span>
+<span class="c1">//log配置</span>
+<span class="c1">//context    --- 上下文，建议是getApplicationContext()</span>
+<span class="c1">//islog      --- 是否输出打印，建议是开发时打开，发布时关闭</span>
+<span class="c1">//isSaveFile --- 是否保存log文件，建议是开发时打开，发布时关闭</span>
+<span class="n">JL_Log</span><span class="p">.</span><span class="na">configureLog</span><span class="p">(</span><span class="n">context</span><span class="p">,</span> <span class="n">BuildConfig</span><span class="p">.</span><span class="na">DEBUG</span><span class="p">,</span> <span class="n">BuildConfig</span><span class="p">.</span><span class="na">DEBUG</span><span class="p">);</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<div class="line-block">
+<div class="line">1. 建议在Application中设置打印输出</div>
+<div class="line">2. debug版本默认开启打印, release版本默认关闭打印</div>
+<div class="line">3. 客户可以在demo工程配置是否开启debug调试</div>
+</div>
+</div>
+<p>多个杰理库同时使用时, 可以按如下设置:</p>
+<div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="c1">//是否开启杰理连接库的打印</span>
+<span class="n">com</span><span class="p">.</span><span class="na">jieli</span><span class="p">.</span><span class="na">bluetooth_connect</span><span class="p">.</span><span class="na">util</span><span class="p">.</span><span class="na">JL_Log</span><span class="p">.</span><span class="na">setLog</span><span class="p">(</span><span class="n">BuildConfig</span><span class="p">.</span><span class="na">DEBUG</span><span class="p">);</span>
+<span class="k">if</span><span class="p">(</span><span class="n">BuildConfig</span><span class="p">.</span><span class="na">DEBUG</span> <span class="p">){</span><span class="c1">//如果开启，把杰理连接库的打印输出到杰理健康的输出文件中</span>
+    <span class="n">com</span><span class="p">.</span><span class="na">jieli</span><span class="p">.</span><span class="na">bluetooth_connect</span><span class="p">.</span><span class="na">util</span><span class="p">.</span><span class="na">JL_Log</span><span class="p">.</span><span class="na">setLogOutput</span><span class="p">(</span><span class="k">new</span> <span class="n">com</span><span class="p">.</span><span class="na">jieli</span><span class="p">.</span><span class="na">bluetooth_connect</span><span class="p">.</span><span class="na">util</span><span class="p">.</span><span class="na">JL_Log</span><span class="p">.</span><span class="na">ILogOutput</span><span class="p">()</span> <span class="p">{</span>
+        <span class="nd">@Override</span>
+        <span class="kd">public</span> <span class="kt">void</span> <span class="nf">output</span><span class="p">(</span><span class="n">String</span> <span class="n">logcat</span><span class="p">)</span> <span class="p">{</span>
+            <span class="c1">//此处回调杰理连接库的打印信息</span>
+            <span class="n">JL_Log</span><span class="p">.</span><span class="na">addLogOutput</span><span class="p">(</span><span class="n">logcat</span><span class="p">);</span> <span class="c1">//添加到杰理健康库的输出文件中</span>
+        <span class="p">}</span>
+    <span class="p">});</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id3">
+<h2>2. 打印文件<a class="headerlink" href="#id3" title="Permalink to this headline"></a></h2>
+<ol class="arabic">
+<li><p>打印文件格式</p>
+<p>格式：[tag_prefix]_log_[timestamp].txt</p>
+</li>
+</ol>
+<ul class="simple">
+<li><p>tag_prefix : 标识前缀  – 比如: health</p></li>
+<li><p>timestamp: 时间戳</p></li>
+</ul>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>例如: health_log_20220113093020.432.txt <span class="o">==</span>&gt; 健康SDK打印文件, 创建时间: <span class="m">2022</span>/01/13 <span class="m">09</span>:30:20
+</pre></div>
+</div>
+<ol class="arabic" start="2">
+<li><p>文件存储路径</p>
+<p>位置: 手机根目录/Android/data/[包名]/files/logcat/</p>
+</li>
+</ol>
+<ul class="simple">
+<li><p>包名: 应用包名, 比如: com.jieli.healthaide</p></li>
+</ul>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>举例: 手机根目录/Android/data/com.jieli.healthaide/files/logcat/
+</pre></div>
+</div>
+</section>
+<section id="id4">
+<h2>3. 异常处理步骤<a class="headerlink" href="#id4" title="Permalink to this headline"></a></h2>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<div class="line-block">
+<div class="line">前提: 出现异常情况后, 退出APP</div>
+<div class="line">1. <strong>简单描述问题现象 (必要)</strong></div>
+<div class="line">2. <strong>提供最接近时间戳的log文件 (必要)</strong></div>
+<div class="line">3. 提供现象的截图或者视频</div>
+</div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="online.html" class="btn btn-neutral float-left" title="线上视频教程" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="question_answer.html" class="btn btn-neutral float-right" title="常见问题答疑" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, 珠海市杰理科技股份有限公司.
+      <span class="lastupdated">Last updated on Apr 29, 2025.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

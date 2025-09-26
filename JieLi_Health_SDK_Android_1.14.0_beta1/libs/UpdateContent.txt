@@ -1,0 +1,35 @@
+BmpConvert_V1.5.0_10500-release.aar
+
+更新内容：
+1. 支持707N图像转码压缩算法
+
+
+GifConvert_V1.2.0_30-release.aar
+
+更新内容：
+1. 支持707N GIF格式转码低压缩比模式算法
+
+
+jl_audio_decode_V1.2.1_10203-release.aar
+
+更新内容：
+1. 修复SpeexManager的初始化问题
+2. 修复OpusManager流式解码中途停止偶现闪退的问题
+
+
+jl_bluetooth_connect_V2.0.0_beta1_10600_20250429.aar
+
+更新内容：
+1. 增加FIND MY回连兼容处理
+
+
+jl_rcsp_V0.8.0_beta1_600_20250429.aar
+
+更新内容：
+1. 统一SDK的打印输出
+2. 增加获取IRK命令支持
+
+JL_Watch_V1.14.0_beta1_11300_20250429.aar
+
+更新内容：
+1. 增加获取IRK信息接口

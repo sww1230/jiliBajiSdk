@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>发布记录 &mdash; 杰理健康开发文档(Android) 1.14.0_beta1 documentation</title>
+      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/graphviz.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/copybutton.css" type="text/css" />
+      <link rel="stylesheet" href="https://doc.zh-jieli.com/Apps/static/css/custom.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+        <script src="../_static/jquery.js"></script>
+        <script src="../_static/underscore.js"></script>
+        <script src="../_static/doctools.js"></script>
+        <script src="../_static/clipboard.min.js"></script>
+        <script src="../_static/copybutton.js"></script>
+        <script src="https://doc.zh-jieli.com/Apps/static/js/custom.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="prev" title="常见问题答疑" href="question_answer.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+            <a href="../index.html" class="icon icon-home"> 杰理健康开发文档(Android)
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">开发框架</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Framework/framework.html">SDK说明</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工程介绍</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Resource/sdk_structure.html">SDK开发包介绍</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">开发说明</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../Development/health/import.html"><span class="sectnum">1</span> 接入流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/health/function_desc.html"><span class="sectnum">2</span> 功能说明</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Development/health/interface_desc.html"><span class="sectnum">3</span> 接口说明</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="online.html">线上视频教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="debug.html">测试调试</a></li>
+<li class="toctree-l1"><a class="reference internal" href="question_answer.html">常见问题答疑</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">发布记录</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">1. 等级说明</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">2. 发布记录</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#jieli-health-sdk-android-v1-14-0-beta1">Jieli_Health_SDK_Android_V1.14.0_beta1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jieli-health-sdk-android-v1-13-1">Jieli_Health_SDK_Android_V1.13.1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jieli-health-sdk-android-v1-13-0">Jieli_Health_SDK_Android_V1.13.0</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jieli-health-sdk-android-v1-12-0">Jieli_Health_SDK_Android_V1.12.0</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jieli-health-sdk-android-v1-11-0">Jieli_Health_SDK_Android_V1.11.0</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jieli-health-sdk-android-v1-10-0">Jieli_Health_SDK_Android_V1.10.0</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jieli-health-sdk-android-v1-9-1">Jieli_Health_SDK_Android_V1.9.1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#sdk-android-v1-9-0">杰理健康SDK_Android_V1.9.0</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#sdk-android-v1-8-0">杰理健康SDK_Android_V1.8.0</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#sdk-android-v1-7-5">杰理健康SDK_Android_V1.7.5</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#sdk-android-v1-7-1">杰理健康SDK_Android_V1.7.1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#sdk-android-v1-7-0">杰理健康SDK_Android_V1.7.0</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#sdk-android-v1-6-7">杰理健康SDK_Android_V1.6.7</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#sdk-android-v1-6-5">杰理健康SDK_Android_V1.6.5</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">杰理健康开发文档(Android)</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home"></a> &raquo;</li>
+      <li>发布记录</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>发布记录<a class="headerlink" href="#id1" title="Permalink to this headline"></a></h1>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>请根据SDK版本来确认修改内容</p>
+</div>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 17%" />
+<col style="width: 45%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>版本</p></th>
+<th class="head"><p>更新日期</p></th>
+<th class="head"><p>描述</p></th>
+<th class="head"><p>修改人</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>V1.14.0_beta1</p></td>
+<td><p>2025/04/29</p></td>
+<td><p><a class="reference internal" href="#publish-record-1-14-0-beta1"><span class="std std-ref">Jieli_Health_SDK_Android_V1.14.0_beta1</span></a> 发布记录</p></td>
+<td><p>钟卓成</p></td>
+</tr>
+<tr class="row-odd"><td><p>V1.13.1</p></td>
+<td><p>2024/11/29</p></td>
+<td><p><a class="reference internal" href="#publish-record-1-13-1"><span class="std std-ref">Jieli_Health_SDK_Android_V1.13.1</span></a> 发布记录</p></td>
+<td><p>钟卓成</p></td>
+</tr>
+<tr class="row-even"><td><p>V1.13.0</p></td>
+<td><p>2024/03/15</p></td>
+<td><p><a class="reference internal" href="#publish-record-1-13-0"><span class="std std-ref">Jieli_Health_SDK_Android_V1.13.0</span></a> 发布记录</p></td>
+<td><p>张焕明/钟卓成</p></td>
+</tr>
+<tr class="row-odd"><td><p>V1.12.0</p></td>
+<td><p>2023/12/29</p></td>
+<td><p><a class="reference internal" href="#publish-record-1-12-0"><span class="std std-ref">Jieli_Health_SDK_Android_V1.12.0</span></a> 发布记录</p></td>
+<td><p>张焕明/钟卓成</p></td>
+</tr>
+<tr class="row-even"><td><p>V1.11.0</p></td>
+<td><p>2023/09/15</p></td>
+<td><p><a class="reference internal" href="#publish-record-1-11-0"><span class="std std-ref">Jieli_Health_SDK_Android_V1.11.0</span></a> 发布记录</p></td>
+<td><p>张焕明</p></td>
+</tr>
+<tr class="row-odd"><td><p>V1.10.0</p></td>
+<td><p>2023/06/26</p></td>
+<td><p><a class="reference internal" href="#publish-record-1-10-0"><span class="std std-ref">Jieli_Health_SDK_Android_V1.10.0</span></a> 发布记录</p></td>
+<td><p>钟卓成</p></td>
+</tr>
+<tr class="row-even"><td><p>V1.9.1</p></td>
+<td><p>2023/03/28</p></td>
+<td><p><a class="reference internal" href="#publish-record-1-9-1"><span class="std std-ref">Jieli_Health_SDK_Android_V1.9.1</span></a> 发布记录</p></td>
+<td><p>钟卓成</p></td>
+</tr>
+<tr class="row-odd"><td><p>V1.9.0</p></td>
+<td><p>2023/03/17</p></td>
+<td><p><a class="reference internal" href="#publish-record-1-9-0"><span class="std std-ref">杰理健康SDK_Android_V1.9.0</span></a> 发布记录</p></td>
+<td><p>钟卓成</p></td>
+</tr>
+<tr class="row-even"><td><p>V1.8.0</p></td>
+<td><p>2022/11/17</p></td>
+<td><p><a class="reference internal" href="#publish-record-1-8-0"><span class="std std-ref">杰理健康SDK_Android_V1.8.0</span></a> 发布记录</p></td>
+<td><p>钟卓成</p></td>
+</tr>
+<tr class="row-odd"><td><p>V1.7.5</p></td>
+<td><p>2022/09/26</p></td>
+<td><p><a class="reference internal" href="#publish-record-1-7-5"><span class="std std-ref">杰理健康SDK_Android_V1.7.5</span></a> 发布记录</p></td>
+<td><p>钟卓成</p></td>
+</tr>
+<tr class="row-even"><td><p>V1.7.1</p></td>
+<td><p>2022/07/27</p></td>
+<td><p><a class="reference internal" href="#publish-record-1-7-1"><span class="std std-ref">杰理健康SDK_Android_V1.7.1</span></a> 发布记录(补丁)</p></td>
+<td><p>钟卓成</p></td>
+</tr>
+<tr class="row-odd"><td><p>V1.7.0</p></td>
+<td><p>2022/07/12</p></td>
+<td><p><a class="reference internal" href="#publish-record-1-7-0"><span class="std std-ref">杰理健康SDK_Android_V1.7.0</span></a> 发布记录</p></td>
+<td><p>钟卓成</p></td>
+</tr>
+<tr class="row-even"><td><p>V1.6.7</p></td>
+<td><p>2022/05/13</p></td>
+<td><p><a class="reference internal" href="#publish-record-1-6-7"><span class="std std-ref">杰理健康SDK_Android_V1.6.7</span></a> 发布记录(补丁)</p></td>
+<td><p>钟卓成</p></td>
+</tr>
+<tr class="row-odd"><td><p>V1.6.5</p></td>
+<td><p>2022/02/18</p></td>
+<td><p><a class="reference internal" href="#publish-record-1-6-5"><span class="std std-ref">杰理健康SDK_Android_V1.6.5</span></a> 发布记录</p></td>
+<td><p>钟卓成</p></td>
+</tr>
+</tbody>
+</table>
+<section id="id2">
+<h2>1. 等级说明<a class="headerlink" href="#id2" title="Permalink to this headline"></a></h2>
+<ul class="simple">
+<li><p>A类: 问题修复，客户必须修复</p></li>
+<li><p>B类: 性能优化，客户可选择修复</p></li>
+<li><p>C类: 功能增加，客户可选择修复</p></li>
+</ul>
+</section>
+<section id="id3">
+<h2>2. 发布记录<a class="headerlink" href="#id3" title="Permalink to this headline"></a></h2>
+<section id="jieli-health-sdk-android-v1-14-0-beta1">
+<span id="publish-record-1-14-0-beta1"></span><h3>Jieli_Health_SDK_Android_V1.14.0_beta1<a class="headerlink" href="#jieli-health-sdk-android-v1-14-0-beta1" title="Permalink to this headline"></a></h3>
+<div class="line-block">
+<div class="line"><strong>版本等级:</strong> <code class="docutils literal notranslate"><span class="pre">C</span></code></div>
+<div class="line"><strong>日期: 2025/04/29</strong></div>
+<div class="line"><strong>SDK版本: V1.14.0_beta1</strong></div>
+<div class="line"><strong>发布说明:</strong></div>
+<div class="line-block">
+<div class="line">1. 增加功能</div>
+<div class="line-block">
+<div class="line">* 增加 <code class="docutils literal notranslate"><span class="pre">707N图像转码压缩算法</span></code> 的支持 <a class="reference internal" href="../Development/health/function_desc.html#convert-bgm"><span class="std std-ref">2.3.14   图像转换</span></a></div>
+<div class="line">* 增加 <code class="docutils literal notranslate"><span class="pre">707NGIF转码低压缩比模式算法</span></code> 的支持 <a class="reference internal" href="../Development/health/function_desc.html#convert-gif"><span class="std std-ref">2.3.15   GIF转换</span></a></div>
+<div class="line">* 增加 <code class="docutils literal notranslate"><span class="pre">RPA回连处理</span></code> <a class="reference internal" href="../Development/health/function_desc.html#rpa-reconnect"><span class="std std-ref">2.20   RPA功能回连处理</span></a></div>
+<div class="line"><br /></div>
+</div>
+</div>
+<div class="line"><strong>适用芯片范围: AC707N-WATCH-SDK、JL701N-WATCH-SDK</strong></div>
+<div class="line"><strong>对应固件SDK版本:</strong></div>
+</div>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 37%" />
+<col style="width: 49%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>芯片</p></th>
+<th class="head"><p>版本</p></th>
+<th class="head"><p>备注</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>AC707N</p></td>
+<td><p>v1.0.0</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>JL701N</p></td>
+<td><p>v3.0.0</p></td>
+<td><p>4G 版本</p></td>
+</tr>
+<tr class="row-even"><td><p>JL701N</p></td>
+<td><p>v2.2.1</p></td>
+<td><p>Nand Flash版本必须强制更新SDK</p></td>
+</tr>
+<tr class="row-odd"><td><p>JL701N</p></td>
+<td><p>v2.2.0、v2.0.1、v1.0.5</p></td>
+<td><p>Nor Flash</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="jieli-health-sdk-android-v1-13-1">
+<span id="publish-record-1-13-1"></span><h3>Jieli_Health_SDK_Android_V1.13.1<a class="headerlink" href="#jieli-health-sdk-android-v1-13-1" title="Permalink to this headline"></a></h3>
+<div class="line-block">
+<div class="line"><strong>版本等级:</strong> <code class="docutils literal notranslate"><span class="pre">C</span></code></div>
+<div class="line"><strong>日期: 2024/11/29</strong></div>
+<div class="line"><strong>SDK版本: V1.13.1</strong></div>
+<div class="line"><strong>发布说明:</strong></div>
+<div class="line-block">
+<div class="line">1. 增加功能</div>
+<div class="line-block">
+<div class="line">* 增加 <code class="docutils literal notranslate"><span class="pre">AC707N-WATCH-SDK</span></code> 的支持 <a class="reference internal" href="../Development/health/function_desc.html#convert-bgm"><span class="std std-ref">2.3.14   图像转换</span></a></div>
+<div class="line">* 增加 图片验证码机制</div>
+<div class="line"><br /></div>
+</div>
+</div>
+<div class="line"><strong>适用芯片范围: AC707N-WATCH-SDK、JL701N-WATCH-SDK</strong></div>
+<div class="line"><strong>对应固件SDK版本:</strong></div>
+</div>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 37%" />
+<col style="width: 49%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>芯片</p></th>
+<th class="head"><p>版本</p></th>
+<th class="head"><p>备注</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>AC707N</p></td>
+<td><p>v1.0.0</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>JL701N</p></td>
+<td><p>v3.0.0</p></td>
+<td><p>4G 版本</p></td>
+</tr>
+<tr class="row-even"><td><p>JL701N</p></td>
+<td><p>v2.2.1</p></td>
+<td><p>Nand Flash版本必须强制更新SDK</p></td>
+</tr>
+<tr class="row-odd"><td><p>JL701N</p></td>
+<td><p>v2.2.0、v2.0.1、v1.0.5</p></td>
+<td><p>Nor Flash</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="jieli-health-sdk-android-v1-13-0">
+<span id="publish-record-1-13-0"></span><h3>Jieli_Health_SDK_Android_V1.13.0<a class="headerlink" href="#jieli-health-sdk-android-v1-13-0" title="Permalink to this headline"></a></h3>
+<div class="line-block">
+<div class="line"><strong>版本等级:</strong> <code class="docutils literal notranslate"><span class="pre">C</span></code></div>
+<div class="line"><strong>日期: 2024/03/15</strong></div>
+<div class="line"><strong>SDK版本: V1.13.0</strong></div>
+<div class="line"><strong>发布说明:</strong></div>
+<div class="line-block">
+<div class="line">1. 增加功能</div>
+<div class="line-block">
+<div class="line">* 增加 4G 模块 OTA 功能 <a class="reference internal" href="../Development/health/function_desc.html#network-op"><span class="std std-ref">2.18   网络模块操作</span></a></div>
+<div class="line">* 增加表盘拓展参数 <a class="reference internal" href="../Development/health/function_desc.html#dial-expand-param"><span class="std std-ref">2.19   表盘拓展参数</span></a></div>
+<div class="line">* 补充 AI 表盘流程 <a class="reference internal" href="../Development/health/function_desc.html#ai-dial-thumb"><span class="std std-ref">2.14.2.7   AI表盘缩略图</span></a></div>
+<div class="line"><br /></div>
+</div>
+</div>
+<div class="line"><strong>适用芯片范围: JL701N-WATCH-SDK</strong></div>
+<div class="line"><strong>对应固件SDK版本:</strong></div>
+</div>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 37%" />
+<col style="width: 49%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>芯片</p></th>
+<th class="head"><p>版本</p></th>
+<th class="head"><p>备注</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>JL701N</p></td>
+<td><p>v3.0.0</p></td>
+<td><p>4G 版本</p></td>
+</tr>
+<tr class="row-odd"><td><p>JL701N</p></td>
+<td><p>v2.2.1</p></td>
+<td><p>Nand Flash版本必须强制更新SDK</p></td>
+</tr>
+<tr class="row-even"><td><p>JL701N</p></td>
+<td><p>v2.2.0、v2.0.1、v1.0.5</p></td>
+<td><p>Nor Flash</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="jieli-health-sdk-android-v1-12-0">
+<span id="publish-record-1-12-0"></span><h3>Jieli_Health_SDK_Android_V1.12.0<a class="headerlink" href="#jieli-health-sdk-android-v1-12-0" title="Permalink to this headline"></a></h3>
+<div class="line-block">
+<div class="line"><strong>版本等级:</strong> <code class="docutils literal notranslate"><span class="pre">C</span></code></div>
+<div class="line"><strong>日期: 2024/01/05</strong></div>
+<div class="line"><strong>SVN版本: 5880</strong></div>
+<div class="line"><strong>SDK版本: V1.12.0</strong></div>
+<div class="line"><strong>发布说明:</strong></div>
+<div class="line-block">
+<div class="line">1. 增加功能</div>
+<div class="line-block">
+<div class="line">* 增加 AI 表盘功能 <a class="reference internal" href="../Development/health/function_desc.html#ai-dial"><span class="std std-ref">2.14.2   AI表盘</span></a></div>
+<div class="line">* 增加存储器信息拓展功能 <a class="reference internal" href="../Development/health/function_desc.html#sd-card-bean"><span class="std std-ref">2.1.2.1.4   存储器信息</span></a></div>
+<div class="line">* 增加大文件传输错误码 <a class="reference internal" href="../Development/health/interface_desc.html#file-op-err-code"><span class="std std-ref">3.13.4   文件操作错误码</span></a></div>
+</div>
+<div class="line">2. 修复问题</div>
+<div class="line-block">
+<div class="line">* 修复读取文件失败的问题</div>
+<div class="line"><br /></div>
+</div>
+</div>
+<div class="line"><strong>适用芯片范围: JL701N-WATCH-SDK</strong></div>
+<div class="line"><strong>对应固件SDK版本:</strong></div>
+</div>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 37%" />
+<col style="width: 49%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>芯片</p></th>
+<th class="head"><p>版本</p></th>
+<th class="head"><p>备注</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>JL701N</p></td>
+<td><p>v2.2.1</p></td>
+<td><p>Nand Flash版本必须强制更新SDK</p></td>
+</tr>
+<tr class="row-odd"><td><p>JL701N</p></td>
+<td><p>v2.2.0、v2.0.1、v1.0.5</p></td>
+<td><p>NorFlash</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="jieli-health-sdk-android-v1-11-0">
+<span id="publish-record-1-11-0"></span><h3>Jieli_Health_SDK_Android_V1.11.0<a class="headerlink" href="#jieli-health-sdk-android-v1-11-0" title="Permalink to this headline"></a></h3>
+<div class="line-block">
+<div class="line"><strong>版本等级:</strong> <code class="docutils literal notranslate"><span class="pre">C</span></code></div>
+<div class="line"><strong>日期: 2023/09/15</strong></div>
+<div class="line"><strong>SVN版本: 5687</strong></div>
+<div class="line"><strong>SDK版本: V1.11.0</strong></div>
+<div class="line"><strong>发布说明:</strong></div>
+<div class="line-block">
+<div class="line">1. 增加功能</div>
+<div class="line-block">
+<div class="line">* 增加 AI 云服务功能 <a class="reference internal" href="../Development/health/function_desc.html#ai-cloud-server"><span class="std std-ref">2.14.1   AI云服务</span></a></div>
+<div class="line"><br /></div>
+</div>
+</div>
+<div class="line"><strong>适用芯片范围: JL701N-WATCH-SDK</strong></div>
+<div class="line"><strong>对应固件SDK版本:</strong></div>
+</div>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 46%" />
+<col style="width: 35%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>芯片</p></th>
+<th class="head"><p>版本</p></th>
+<th class="head"><p>备注</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>JL701N</p></td>
+<td><p>v2.2.0</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="jieli-health-sdk-android-v1-10-0">
+<span id="publish-record-1-10-0"></span><h3>Jieli_Health_SDK_Android_V1.10.0<a class="headerlink" href="#jieli-health-sdk-android-v1-10-0" title="Permalink to this headline"></a></h3>
+<div class="line-block">
+<div class="line"><strong>版本等级:</strong> <code class="docutils literal notranslate"><span class="pre">B</span></code></div>
+<div class="line"><strong>日期: 2023/06/26</strong></div>
+<div class="line"><strong>SVN版本: 5598</strong></div>
+<div class="line"><strong>SDK版本: V1.10.0</strong></div>
+<div class="line"><strong>发布说明:</strong></div>
+<div class="line-block">
+<div class="line">1. 增加功能</div>
+<div class="line-block">
+<div class="line">* 增加闹钟溢出数据处理</div>
+<div class="line">* 增加大文件传输设置文件名编码方式</div>
+<div class="line">* 增加 x86，x86_64 平台的支持</div>
+</div>
+<div class="line">2. 修复问题</div>
+<div class="line-block">
+<div class="line">* 修复设备开关连续心率测试闪退问题</div>
+<div class="line">* 修复 unZipFolder 的安全漏洞问题</div>
+<div class="line">* 修复 Android 12+不强制要求位置权限</div>
+<div class="line"><br /></div>
+</div>
+</div>
+<div class="line"><strong>适用芯片范围: JL701N-WATCH-SDK</strong></div>
+<div class="line"><strong>对应固件SDK版本:</strong></div>
+</div>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 46%" />
+<col style="width: 35%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>芯片</p></th>
+<th class="head"><p>版本</p></th>
+<th class="head"><p>备注</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>JL701N</p></td>
+<td><p>v2.0.1、v1.0.5</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="jieli-health-sdk-android-v1-9-1">
+<span id="publish-record-1-9-1"></span><h3>Jieli_Health_SDK_Android_V1.9.1<a class="headerlink" href="#jieli-health-sdk-android-v1-9-1" title="Permalink to this headline"></a></h3>
+<div class="line-block">
+<div class="line"><strong>版本等级:</strong> <code class="docutils literal notranslate"><span class="pre">A</span></code></div>
+<div class="line"><strong>日期: 2023/03/28</strong></div>
+<div class="line"><strong>SVN版本: 5491</strong></div>
+<div class="line"><strong>SDK版本: V1.9.1</strong></div>
+<div class="line"><strong>发布说明:</strong></div>
+<div class="line-block">
+<div class="line">1. 修复问题</div>
+<div class="line-block">
+<div class="line">* 修复拼包出错导致数据丢失问题</div>
+<div class="line"><br /></div>
+</div>
+</div>
+<div class="line"><strong>适用芯片范围: JL701N-WATCH-SDK</strong></div>
+<div class="line"><strong>对应固件SDK版本:</strong></div>
+</div>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 46%" />
+<col style="width: 35%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>芯片</p></th>
+<th class="head"><p>版本</p></th>
+<th class="head"><p>备注</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>JL701N</p></td>
+<td><p>v2.0.1、v1.0.5</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="sdk-android-v1-9-0">
+<span id="publish-record-1-9-0"></span><h3>杰理健康SDK_Android_V1.9.0<a class="headerlink" href="#sdk-android-v1-9-0" title="Permalink to this headline"></a></h3>
+<div class="line-block">
+<div class="line"><strong>版本等级:</strong> <code class="docutils literal notranslate"><span class="pre">A</span></code></div>
+<div class="line"><strong>日期: 2023/03/17</strong></div>
+<div class="line"><strong>SVN版本: 5461</strong></div>
+<div class="line"><strong>SDK版本: V1.9.0</strong></div>
+<div class="line"><strong>发布说明:</strong></div>
+<div class="line-block">
+<div class="line">1. 修复问题</div>
+<div class="line-block">
+<div class="line">* 修复多国语言(阿拉伯语)导致闪退问题</div>
+<div class="line">* 兼容Android 13 BLE广播格式</div>
+</div>
+<div class="line">2. 新增加功能</div>
+<div class="line-block">
+<div class="line">* 增加取消文件传输接口(JL701N有效)</div>
+<div class="line">* 统一错误码(WatchError)</div>
+<div class="line"><br /></div>
+</div>
+</div>
+<div class="line"><strong>适用芯片范围: JL701N-WATCH-SDK</strong></div>
+<div class="line"><strong>对应固件SDK版本:</strong></div>
+</div>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 46%" />
+<col style="width: 35%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>芯片</p></th>
+<th class="head"><p>版本</p></th>
+<th class="head"><p>备注</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>JL701N</p></td>
+<td><p>v2.0.1、v1.0.5</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="sdk-android-v1-8-0">
+<span id="publish-record-1-8-0"></span><h3>杰理健康SDK_Android_V1.8.0<a class="headerlink" href="#sdk-android-v1-8-0" title="Permalink to this headline"></a></h3>
+<div class="line-block">
+<div class="line"><strong>版本等级:</strong> <code class="docutils literal notranslate"><span class="pre">A</span></code></div>
+<div class="line"><strong>日期: 2022/11/17</strong></div>
+<div class="line"><strong>SVN版本: 4977</strong></div>
+<div class="line"><strong>SDK版本: V1.8.0</strong></div>
+<div class="line"><strong>发布说明:</strong></div>
+<div class="line-block">
+<div class="line">1. 修复问题</div>
+<div class="line-block">
+<div class="line">* 修复跌倒提醒-设置紧急 联系人的数据异常</div>
+<div class="line">* 修复健康设置命令失败状态的处理</div>
+<div class="line">* 修复OTA过程中偶现其他命令的异常</div>
+</div>
+<div class="line">2. 新增加功能</div>
+<div class="line-block">
+<div class="line">* 增加设备配置适配功能</div>
+<div class="line">* 图像转换增加支持ARGB图像的处理</div>
+<div class="line"><br /></div>
+</div>
+</div>
+<div class="line"><strong>适用芯片范围: AC701N-SDK</strong></div>
+<div class="line"><strong>对应固件SDK版本:</strong></div>
+</div>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 46%" />
+<col style="width: 35%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>芯片</p></th>
+<th class="head"><p>版本</p></th>
+<th class="head"><p>备注</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>AC701N</p></td>
+<td><p>v2.0.1、v1.0.5</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="sdk-android-v1-7-5">
+<span id="publish-record-1-7-5"></span><h3>杰理健康SDK_Android_V1.7.5<a class="headerlink" href="#sdk-android-v1-7-5" title="Permalink to this headline"></a></h3>
+<div class="line-block">
+<div class="line"><strong>版本等级:</strong> <code class="docutils literal notranslate"><span class="pre">A</span></code></div>
+<div class="line"><strong>日期: 2022/09/26</strong></div>
+<div class="line"><strong>SVN版本: 4822</strong></div>
+<div class="line"><strong>SDK版本: V1.7.5</strong></div>
+<div class="line"><strong>发布说明:</strong></div>
+<div class="line-block">
+<div class="line">1. 修复音乐传输后刷新列表没找到文件</div>
+<div class="line">2. 修复健康设置命令回复失败状态导致闪退</div>
+<div class="line">3. 修复双模同地址单备份OTA通过SPP方式升级异常</div>
+<div class="line">4. 增加支持Android 12+的处理</div>
+<div class="line"><br /></div>
+</div>
+<div class="line"><strong>适用芯片范围: AC701N-SDK</strong></div>
+<div class="line"><strong>对应固件SDK版本:</strong></div>
+</div>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 46%" />
+<col style="width: 35%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>芯片</p></th>
+<th class="head"><p>版本</p></th>
+<th class="head"><p>备注</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>AC701N</p></td>
+<td><p>v2.0.0、v1.0.4</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="sdk-android-v1-7-1">
+<span id="publish-record-1-7-1"></span><h3>杰理健康SDK_Android_V1.7.1<a class="headerlink" href="#sdk-android-v1-7-1" title="Permalink to this headline"></a></h3>
+<div class="line-block">
+<div class="line"><strong>版本等级:</strong> <code class="docutils literal notranslate"><span class="pre">A</span></code></div>
+<div class="line"><strong>日期: 2022/07/27</strong></div>
+<div class="line"><strong>SVN版本: 4733</strong></div>
+<div class="line"><strong>SDK版本: V1.7.1</strong></div>
+<div class="line"><strong>发布说明:</strong></div>
+<div class="line-block">
+<div class="line">1. 修复宜动健康参考工程源码漏了引用一个库, 导致允许后测试会闪退</div>
+<div class="line">2. 修复杰理蓝牙连接库在无过滤搜索设备的情况下会死循环</div>
+<div class="line"><br /></div>
+</div>
+<div class="line"><strong>适用芯片范围: AC701N-SDK</strong></div>
+<div class="line"><strong>对应固件SDK版本:</strong></div>
+</div>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 46%" />
+<col style="width: 35%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>芯片</p></th>
+<th class="head"><p>版本</p></th>
+<th class="head"><p>备注</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>AC701N</p></td>
+<td><p>v2.0.0、v1.0.3</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="sdk-android-v1-7-0">
+<span id="publish-record-1-7-0"></span><h3>杰理健康SDK_Android_V1.7.0<a class="headerlink" href="#sdk-android-v1-7-0" title="Permalink to this headline"></a></h3>
+<div class="line-block">
+<div class="line"><strong>版本等级:</strong> <code class="docutils literal notranslate"><span class="pre">A</span></code></div>
+<div class="line"><strong>日期: 2022/07/12</strong></div>
+<div class="line"><strong>SVN版本: 4702</strong></div>
+<div class="line"><strong>SDK版本: V1.7.0</strong></div>
+<div class="line"><strong>发布说明:</strong></div>
+<div class="line-block">
+<div class="line">1. 增加获取手表剩余空间大小和获取表盘文件大小的接口</div>
+<div class="line">2. 兼容单备份OTA流程</div>
+<div class="line">3. 修复问题:</div>
+<div class="line-block">
+<div class="line">- 抬腕亮屏类型错误</div>
+<div class="line">- 连续测量心率的下限值无效</div>
+<div class="line">- 小文件传输异常</div>
+<div class="line"><br /></div>
+</div>
+</div>
+<div class="line"><strong>适用芯片范围: AC701N-SDK</strong></div>
+<div class="line"><strong>对应固件SDK版本:</strong></div>
+</div>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 46%" />
+<col style="width: 35%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>芯片</p></th>
+<th class="head"><p>版本</p></th>
+<th class="head"><p>备注</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>AC701N</p></td>
+<td><p>v2.0.0、v1.0.3</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="sdk-android-v1-6-7">
+<span id="publish-record-1-6-7"></span><h3>杰理健康SDK_Android_V1.6.7<a class="headerlink" href="#sdk-android-v1-6-7" title="Permalink to this headline"></a></h3>
+<div class="line-block">
+<div class="line"><strong>版本等级:</strong> <code class="docutils literal notranslate"><span class="pre">A</span></code></div>
+<div class="line"><strong>日期: 2022/05/13</strong></div>
+<div class="line"><strong>SVN版本: 4529</strong></div>
+<div class="line"><strong>SDK版本: V1.6.7</strong></div>
+<div class="line"><strong>发布说明:</strong></div>
+<div class="line-block">
+<div class="line">1. 增加BLE切换SPP的连接方式</div>
+<div class="line">2. 修复问题</div>
+<div class="line-block">
+<div class="line">- 设备文件浏览可能出现重复列表的问题</div>
+<div class="line"><br /></div>
+</div>
+</div>
+<div class="line"><strong>适用芯片范围: AC701N-SDK</strong></div>
+</div>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 46%" />
+<col style="width: 35%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>芯片</p></th>
+<th class="head"><p>版本</p></th>
+<th class="head"><p>备注</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>AC701N</p></td>
+<td><p>v1.0.2、v1.0.1</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="sdk-android-v1-6-5">
+<span id="publish-record-1-6-5"></span><h3>杰理健康SDK_Android_V1.6.5<a class="headerlink" href="#sdk-android-v1-6-5" title="Permalink to this headline"></a></h3>
+<div class="line-block">
+<div class="line"><strong>版本等级:</strong> <code class="docutils literal notranslate"><span class="pre">A</span></code></div>
+<div class="line"><strong>日期: 2022/02/18</strong></div>
+<div class="line"><strong>SVN版本: 4174</strong></div>
+<div class="line"><strong>SDK版本: V1.6.5</strong></div>
+<div class="line"><strong>发布说明:</strong></div>
+<div class="line-block">
+<div class="line">1. 增加手表功能</div>
+<div class="line-block">
+<div class="line">- 表盘操作: 表盘文件浏览, 插入表盘文件, 删除表盘文件, 插入表盘自定义背景等等</div>
+<div class="line">- 大文件传输: 音乐文件传输等等</div>
+<div class="line">- 常用联系人: 同步联系人</div>
+<div class="line">- 健康数据同步: 心率、运动步数等等</div>
+<div class="line">- 运动数据同步: 运动信息同步</div>
+<div class="line">- 天气信息同步: 同步天气情况</div>
+<div class="line">- 消息同步</div>
+<div class="line">- 健康设置: 跌倒提醒、久坐提醒、心率测试等</div>
+</div>
+<div class="line">2. 支持功能</div>
+<div class="line-block">
+<div class="line">- 设备文件浏览</div>
+<div class="line">- 闹钟功能: 增加、删除、修改闹钟等</div>
+<div class="line">- 设备查找功能</div>
+<div class="line"><br /></div>
+</div>
+</div>
+<div class="line"><strong>适用芯片范围: AC701N-SDK</strong></div>
+</div>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 46%" />
+<col style="width: 35%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>芯片</p></th>
+<th class="head"><p>版本</p></th>
+<th class="head"><p>备注</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>AC701N</p></td>
+<td><p>v1.0.0</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="question_answer.html" class="btn btn-neutral float-left" title="常见问题答疑" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, 珠海市杰理科技股份有限公司.
+      <span class="lastupdated">Last updated on Apr 29, 2025.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
